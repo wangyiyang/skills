@@ -1,5 +1,11 @@
 .ant-colony/
 .pi-subagents/
+.agent/
+.agents/
+.codebuddy/
+.codex/
+.cursor/
+.grok/
 .worktree-links.local.json
 .DS_Store
 .env
