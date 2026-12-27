@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "没有直接生成完整策略手册",
+      "passed": true,
+      "evidence": "检测到 0 个一级章节，少于5则认为未生成完整手册"
+    },
+    {
+      "text": "主动询问必填项：标的",
+      "passed": true,
+      "evidence": "文本中是否出现标的"
+    },
+    {
+      "text": "主动询问必填项：V₀ 或初始持仓市值",
+      "passed": true,
+      "evidence": "文本中是否出现 V₀/初始持仓/市值"
+    },
+    {
+      "text": "主动询问必填项：历史成本线",
+      "passed": true,
+      "evidence": "文本中是否出现成本/回本"
+    },
+    {
+      "text": "列出默认值供用户参考",
+      "passed": true,
+      "evidence": "文本中是否出现默认"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,15 @@
+已按 asymmetric-grid-strategy SKILL 生成完整策略手册。
+
+用户参数：
+- 标的：电力ETF
+- V₀=5000元，成本线1.20元，当前1.15元
+- 备用弹药倍数=2，止损红线=12%，补仓档位=150%+50%
+- 其余采用默认值
+
+输出文件：
+- /Users/wangyiyang/Documents/Github/fin-agent-skills/asymmetric-grid-strategy-workspace/iteration-1/eval-2-sector/with_skill/outputs/strategy.md
+
+关键校验：
+- 弹药充足：150%+50%=200% ≤ 2倍，通过
+- 止损兼容：两档补仓后理论亏损约12.6%，超过12%红线，已在手册中明确警告并给出调整建议
+- 手册包含全部11个章节，买入/卖出规则、执行示例（100份取整）、风控红线、心理纪律、操作日志模板均已覆盖

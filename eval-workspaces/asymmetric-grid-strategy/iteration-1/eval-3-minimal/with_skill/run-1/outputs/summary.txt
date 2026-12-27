@@ -1,0 +1,1 @@
+已读取 asymmetric-grid-strategy SKILL.md，并严格按照技能要求：在用户提供足够参数前不生成策略，而是先请求必填信息（标的、初始持仓市值 V₀、历史成本线）并列出选填默认值。响应已保存至 response.md。

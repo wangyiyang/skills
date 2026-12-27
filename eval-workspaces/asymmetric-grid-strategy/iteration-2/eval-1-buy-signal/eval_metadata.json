@@ -1,0 +1,6 @@
+{
+  "eval_id": 1,
+  "eval_name": "buy-signal-natural-language",
+  "prompt": "我持有 5000 元中证500ETF，目前跌幅 10%，上一次操作在 7 月 15 日 0.900 元加仓，我应该买入多少？",
+  "assertions": []
+}

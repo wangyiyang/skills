@@ -1,0 +1,6 @@
+{
+  "eval_id": 3,
+  "eval_name": "minimal-info-should-ask",
+  "prompt": "我持有 5000 元中证500ETF，跌了点，上次加了仓，我该买多少？",
+  "assertions": []
+}

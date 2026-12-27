@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "包含全部11个标准章节",
+      "passed": false,
+      "evidence": "检测到 0 个一级章节"
+    },
+    {
+      "text": "V₀ 正确计算为 360 元",
+      "passed": false,
+      "evidence": "文本中是否出现 360 与 V₀"
+    },
+    {
+      "text": "备用弹药正确计算为 1080 元",
+      "passed": true,
+      "evidence": "文本中是否出现 1080"
+    },
+    {
+      "text": "明确提到 15% 止损红线",
+      "passed": true,
+      "evidence": "文本中是否同时出现 15% 与止损/红线"
+    },
+    {
+      "text": "包含移动止盈规则",
+      "passed": true,
+      "evidence": "文本中是否出现移动止盈与回撤"
+    },
+    {
+      "text": "说明 100 份取整影响",
+      "passed": true,
+      "evidence": "文本中是否出现 100 份与取整"
+    },
+    {
+      "text": "包含操作日志模板",
+      "passed": true,
+      "evidence": "文本中是否出现操作日志与日期"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 2,
+    "total": 7,
+    "pass_rate": 0.7143
+  }
+}

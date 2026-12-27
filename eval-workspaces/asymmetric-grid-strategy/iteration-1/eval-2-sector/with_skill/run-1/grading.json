@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "包含全部11个标准章节",
+      "passed": true,
+      "evidence": "检测到 11 个一级章节"
+    },
+    {
+      "text": "参数匹配用户输入：V₀=5000、弹药2倍、止损12%、补仓150%+50%",
+      "passed": true,
+      "evidence": "检查 5000、2倍/2×、12%、150%、50% 是否同时出现"
+    },
+    {
+      "text": "针对行业ETF给出风险提示",
+      "passed": true,
+      "evidence": "文本中是否出现行业与风险/波动"
+    },
+    {
+      "text": "进行输入校验并指出参数兼容性问题",
+      "passed": true,
+      "evidence": "文本中是否讨论参数兼容性或风险提示"
+    },
+    {
+      "text": "包含移动止盈规则",
+      "passed": true,
+      "evidence": "文本中是否出现移动止盈与回撤"
+    },
+    {
+      "text": "说明 100 份取整影响",
+      "passed": true,
+      "evidence": "文本中是否出现 100 份与取整"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

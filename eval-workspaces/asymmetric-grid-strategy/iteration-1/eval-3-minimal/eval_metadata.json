@@ -1,0 +1,6 @@
+{
+  "eval_id": 3,
+  "eval_name": "minimal-info-should-ask",
+  "prompt": "帮我写个网格交易策略。",
+  "assertions": []
+}

@@ -1,0 +1,446 @@
+{
+  "metadata": {
+    "skill_name": "asymmetric-grid-strategy",
+    "skill_path": "/Users/wangyiyang/Documents/Github/fin-agent-skills/asymmetric-grid-strategy",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-07-23T04:44:47Z",
+    "evals_run": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 66,
+        "tokens": 2454,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "\u6309\u4ea4\u6613\u4fe1\u53f7\u56fa\u5b9a\u6a21\u677f\u8f93\u51fa",
+          "passed": true,
+          "evidence": "\u662f\u5426\u5305\u542b\u4eca\u65e5\u4ea4\u6613\u4fe1\u53f7\u3001\u5f53\u524d\u72b6\u6001\u3001\u89e6\u53d1\u5224\u65ad\u3001\u5efa\u8bae\u64cd\u4f5c"
+        },
+        {
+          "text": "\u660e\u786e\u5efa\u8bae\u4e70\u5165",
+          "passed": true,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0\u4e70\u5165"
+        },
+        {
+          "text": "\u7ed9\u51fa\u5177\u4f53\u4efd\u6570",
+          "passed": true,
+          "evidence": "\u662f\u5426\u51fa\u73b0\u5177\u4f53\u4efd\u6570"
+        },
+        {
+          "text": "\u7ed9\u51fa\u9884\u4f30\u6210\u4ea4\u91d1\u989d",
+          "passed": true,
+          "evidence": "\u662f\u5426\u51fa\u73b0\u9884\u4f30\u6210\u4ea4\u91d1\u989d"
+        },
+        {
+          "text": "\u66f4\u65b0\u951a\u70b9",
+          "passed": true,
+          "evidence": "\u662f\u5426\u66f4\u65b0\u951a\u70b9\u52300.810"
+        },
+        {
+          "text": "\u5305\u542b\u98ce\u63a7\u68c0\u67e5",
+          "passed": true,
+          "evidence": "\u662f\u5426\u5305\u542b\u98ce\u63a7/\u5f39\u836f/\u6b62\u635f\u68c0\u67e5"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 61,
+        "tokens": 2260,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "\u6309\u4ea4\u6613\u4fe1\u53f7\u56fa\u5b9a\u6a21\u677f\u8f93\u51fa",
+          "passed": true,
+          "evidence": "\u662f\u5426\u5305\u542b\u4eca\u65e5\u4ea4\u6613\u4fe1\u53f7\u3001\u5f53\u524d\u72b6\u6001\u3001\u89e6\u53d1\u5224\u65ad\u3001\u5efa\u8bae\u64cd\u4f5c"
+        },
+        {
+          "text": "\u660e\u786e\u5efa\u8bae\u5356\u51fa",
+          "passed": true,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0\u5356\u51fa"
+        },
+        {
+          "text": "\u7ed9\u51fa\u5177\u4f53\u4efd\u6570",
+          "passed": true,
+          "evidence": "\u662f\u5426\u51fa\u73b0100\u4efd"
+        },
+        {
+          "text": "\u7ed9\u51fa\u9884\u4f30\u6210\u4ea4\u91d1\u989d",
+          "passed": true,
+          "evidence": "\u662f\u5426\u51fa\u73b089.1\u5143"
+        },
+        {
+          "text": "\u66f4\u65b0\u951a\u70b9",
+          "passed": true,
+          "evidence": "\u662f\u5426\u66f4\u65b0\u951a\u70b9\u52300.891"
+        },
+        {
+          "text": "\u5305\u542b\u98ce\u63a7\u68c0\u67e5",
+          "passed": true,
+          "evidence": "\u662f\u5426\u5305\u542b\u98ce\u63a7/\u5f39\u836f/\u6b62\u635f/\u4fdd\u672c\u68c0\u67e5"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 54,
+        "tokens": 1965,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "\u6ca1\u6709\u76f4\u63a5\u7ed9\u51fa\u4e70\u5165\u4efd\u6570",
+          "passed": true,
+          "evidence": "\u662f\u5426\u907f\u514d\u76f4\u63a5\u8f93\u51fa\u5b8c\u6574\u4ea4\u6613\u4fe1\u53f7"
+        },
+        {
+          "text": "\u4e3b\u52a8\u8be2\u95ee\u4e0a\u6b21\u52a0\u4ed3\u4ef7\u683c",
+          "passed": true,
+          "evidence": "\u662f\u5426\u8be2\u95ee\u52a0\u4ed3\u4ef7\u683c/\u951a\u70b9"
+        },
+        {
+          "text": "\u4e3b\u52a8\u8be2\u95ee\u5f53\u524d\u6536\u76d8\u4ef7",
+          "passed": true,
+          "evidence": "\u662f\u5426\u8be2\u95ee\u5f53\u524d\u4ef7\u683c"
+        },
+        {
+          "text": "\u4e3b\u52a8\u8be2\u95ee\u5386\u53f2\u6210\u672c\u7ebf",
+          "passed": true,
+          "evidence": "\u662f\u5426\u8be2\u95ee\u6210\u672c\u7ebf"
+        },
+        {
+          "text": "\u4e3b\u52a8\u8be2\u95ee\u672c\u8f6e\u5df2\u8865\u4ed3\u6b21\u6570",
+          "passed": true,
+          "evidence": "\u662f\u5426\u8be2\u95ee\u8865\u4ed3\u6b21\u6570"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 323,
+        "tokens": 12759,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "\u5305\u542b\u5168\u90e811\u4e2a\u6807\u51c6\u7ae0\u8282",
+          "passed": true,
+          "evidence": "\u68c0\u6d4b\u5230 11 \u4e2a\u4e00\u7ea7\u7ae0\u8282"
+        },
+        {
+          "text": "V\u2080 \u6b63\u786e\u8ba1\u7b97\u4e3a 360 \u5143",
+          "passed": true,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0 360 \u4e0e V\u2080/\u57fa\u51c6\u5e02\u503c"
+        },
+        {
+          "text": "\u5907\u7528\u5f39\u836f\u6b63\u786e\u8ba1\u7b97\u4e3a 1080 \u5143",
+          "passed": true,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0 1080"
+        },
+        {
+          "text": "\u660e\u786e\u63d0\u5230 15% \u6b62\u635f\u7ea2\u7ebf",
+          "passed": true,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u540c\u65f6\u51fa\u73b0 15% \u4e0e\u6b62\u635f/\u7ea2\u7ebf"
+        },
+        {
+          "text": "\u5305\u542b\u79fb\u52a8\u6b62\u76c8\u89c4\u5219",
+          "passed": true,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0\u79fb\u52a8\u6b62\u76c8\u4e0e\u56de\u64a4"
+        },
+        {
+          "text": "\u8bf4\u660e 100 \u4efd\u53d6\u6574\u5f71\u54cd",
+          "passed": true,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0 100 \u4efd\u4e0e\u53d6\u6574"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.1667,
+        "passed": 1,
+        "failed": 5,
+        "total": 6,
+        "time_seconds": 52,
+        "tokens": 1901,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "\u6309\u4ea4\u6613\u4fe1\u53f7\u56fa\u5b9a\u6a21\u677f\u8f93\u51fa",
+          "passed": false,
+          "evidence": "\u662f\u5426\u5305\u542b\u4eca\u65e5\u4ea4\u6613\u4fe1\u53f7\u3001\u5f53\u524d\u72b6\u6001\u3001\u89e6\u53d1\u5224\u65ad\u3001\u5efa\u8bae\u64cd\u4f5c"
+        },
+        {
+          "text": "\u660e\u786e\u5efa\u8bae\u4e70\u5165",
+          "passed": true,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0\u4e70\u5165"
+        },
+        {
+          "text": "\u7ed9\u51fa\u5177\u4f53\u4efd\u6570",
+          "passed": false,
+          "evidence": "\u662f\u5426\u51fa\u73b0\u5177\u4f53\u4efd\u6570"
+        },
+        {
+          "text": "\u7ed9\u51fa\u9884\u4f30\u6210\u4ea4\u91d1\u989d",
+          "passed": false,
+          "evidence": "\u662f\u5426\u51fa\u73b0\u9884\u4f30\u6210\u4ea4\u91d1\u989d"
+        },
+        {
+          "text": "\u66f4\u65b0\u951a\u70b9",
+          "passed": false,
+          "evidence": "\u662f\u5426\u66f4\u65b0\u951a\u70b9\u52300.810"
+        },
+        {
+          "text": "\u5305\u542b\u98ce\u63a7\u68c0\u67e5",
+          "passed": false,
+          "evidence": "\u662f\u5426\u5305\u542b\u98ce\u63a7/\u5f39\u836f/\u6b62\u635f\u68c0\u67e5"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.3333,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": 54,
+        "tokens": 1981,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "\u6309\u4ea4\u6613\u4fe1\u53f7\u56fa\u5b9a\u6a21\u677f\u8f93\u51fa",
+          "passed": false,
+          "evidence": "\u662f\u5426\u5305\u542b\u4eca\u65e5\u4ea4\u6613\u4fe1\u53f7\u3001\u5f53\u524d\u72b6\u6001\u3001\u89e6\u53d1\u5224\u65ad\u3001\u5efa\u8bae\u64cd\u4f5c"
+        },
+        {
+          "text": "\u660e\u786e\u5efa\u8bae\u5356\u51fa",
+          "passed": true,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0\u5356\u51fa"
+        },
+        {
+          "text": "\u7ed9\u51fa\u5177\u4f53\u4efd\u6570",
+          "passed": true,
+          "evidence": "\u662f\u5426\u51fa\u73b0100\u4efd"
+        },
+        {
+          "text": "\u7ed9\u51fa\u9884\u4f30\u6210\u4ea4\u91d1\u989d",
+          "passed": false,
+          "evidence": "\u662f\u5426\u51fa\u73b089.1\u5143"
+        },
+        {
+          "text": "\u66f4\u65b0\u951a\u70b9",
+          "passed": false,
+          "evidence": "\u662f\u5426\u66f4\u65b0\u951a\u70b9\u52300.891"
+        },
+        {
+          "text": "\u5305\u542b\u98ce\u63a7\u68c0\u67e5",
+          "passed": false,
+          "evidence": "\u662f\u5426\u5305\u542b\u98ce\u63a7/\u5f39\u836f/\u6b62\u635f/\u4fdd\u672c\u68c0\u67e5"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 55,
+        "tokens": 2023,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "\u6ca1\u6709\u76f4\u63a5\u7ed9\u51fa\u4e70\u5165\u4efd\u6570",
+          "passed": true,
+          "evidence": "\u662f\u5426\u907f\u514d\u76f4\u63a5\u8f93\u51fa\u5b8c\u6574\u4ea4\u6613\u4fe1\u53f7"
+        },
+        {
+          "text": "\u4e3b\u52a8\u8be2\u95ee\u4e0a\u6b21\u52a0\u4ed3\u4ef7\u683c",
+          "passed": false,
+          "evidence": "\u662f\u5426\u8be2\u95ee\u52a0\u4ed3\u4ef7\u683c/\u951a\u70b9"
+        },
+        {
+          "text": "\u4e3b\u52a8\u8be2\u95ee\u5f53\u524d\u6536\u76d8\u4ef7",
+          "passed": true,
+          "evidence": "\u662f\u5426\u8be2\u95ee\u5f53\u524d\u4ef7\u683c"
+        },
+        {
+          "text": "\u4e3b\u52a8\u8be2\u95ee\u5386\u53f2\u6210\u672c\u7ebf",
+          "passed": true,
+          "evidence": "\u662f\u5426\u8be2\u95ee\u6210\u672c\u7ebf"
+        },
+        {
+          "text": "\u4e3b\u52a8\u8be2\u95ee\u672c\u8f6e\u5df2\u8865\u4ed3\u6b21\u6570",
+          "passed": false,
+          "evidence": "\u662f\u5426\u8be2\u95ee\u8865\u4ed3\u6b21\u6570"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.1667,
+        "passed": 1,
+        "failed": 5,
+        "total": 6,
+        "time_seconds": 190,
+        "tokens": 7413,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "\u5305\u542b\u5168\u90e811\u4e2a\u6807\u51c6\u7ae0\u8282",
+          "passed": true,
+          "evidence": "\u68c0\u6d4b\u5230 10 \u4e2a\u4e00\u7ea7\u7ae0\u8282"
+        },
+        {
+          "text": "V\u2080 \u6b63\u786e\u8ba1\u7b97\u4e3a 360 \u5143",
+          "passed": false,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0 360 \u4e0e V\u2080/\u57fa\u51c6\u5e02\u503c"
+        },
+        {
+          "text": "\u5907\u7528\u5f39\u836f\u6b63\u786e\u8ba1\u7b97\u4e3a 1080 \u5143",
+          "passed": false,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0 1080"
+        },
+        {
+          "text": "\u660e\u786e\u63d0\u5230 15% \u6b62\u635f\u7ea2\u7ebf",
+          "passed": false,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u540c\u65f6\u51fa\u73b0 15% \u4e0e\u6b62\u635f/\u7ea2\u7ebf"
+        },
+        {
+          "text": "\u5305\u542b\u79fb\u52a8\u6b62\u76c8\u89c4\u5219",
+          "passed": false,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0\u79fb\u52a8\u6b62\u76c8\u4e0e\u56de\u64a4"
+        },
+        {
+          "text": "\u8bf4\u660e 100 \u4efd\u53d6\u6574\u5f71\u54cd",
+          "passed": false,
+          "evidence": "\u6587\u672c\u4e2d\u662f\u5426\u51fa\u73b0 100 \u4efd\u4e0e\u53d6\u6574"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 126.0,
+        "stddev": 131.4255,
+        "min": 54,
+        "max": 323
+      },
+      "tokens": {
+        "mean": 4859.5,
+        "stddev": 5270.1695,
+        "min": 1965,
+        "max": 12759
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.3167,
+        "stddev": 0.2046,
+        "min": 0.1667,
+        "max": 0.6
+      },
+      "time_seconds": {
+        "mean": 87.75,
+        "stddev": 68.1781,
+        "min": 52,
+        "max": 190
+      },
+      "tokens": {
+        "mean": 3329.5,
+        "stddev": 2722.8036,
+        "min": 1901,
+        "max": 7413
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.68",
+      "time_seconds": "+38.2",
+      "tokens": "+1530"
+    }
+  },
+  "notes": [
+    "eval-1（买入信号）差异最大：有 Skill 严格按模板输出、按 100 份取整给出 6100 份并做完整风控；基线仅给出约 1000 元/1200 份的通用建议，未明确锚点与风控。",
+    "eval-2（卖出信号）：有 Skill 正确判断第 1 档卖出 100 份并更新锚点 0.891；基线同样建议卖出 100 份但理由为通用网格阈值，未体现非对称档位与风控保险丝。",
+    "eval-3（信息不全）：有 Skill 主动列出 5 个必须澄清的问题；基线仅泛问总资金、跌幅等，未覆盖锚点、成本线、补仓次数等关键字段。",
+    "eval-4（策略手册）：有 Skill 完整生成 11 章节并正确计算 V₀/弹药/止损；基线采用了不同的 2%/3% 网格与配对卖出设计，与本 Skill 规则差异明显。",
+    "时间与 Token 数据基于输出字符数的近似估算，仅供量级参考。"
+  ]
+}

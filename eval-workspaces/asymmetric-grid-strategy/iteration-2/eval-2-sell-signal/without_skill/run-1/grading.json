@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "按交易信号固定模板输出",
+      "passed": false,
+      "evidence": "是否包含今日交易信号、当前状态、触发判断、建议操作"
+    },
+    {
+      "text": "明确建议卖出",
+      "passed": true,
+      "evidence": "文本中是否出现卖出"
+    },
+    {
+      "text": "给出具体份数",
+      "passed": true,
+      "evidence": "是否出现100份"
+    },
+    {
+      "text": "给出预估成交金额",
+      "passed": false,
+      "evidence": "是否出现89.1元"
+    },
+    {
+      "text": "更新锚点",
+      "passed": false,
+      "evidence": "是否更新锚点到0.891"
+    },
+    {
+      "text": "包含风控检查",
+      "passed": false,
+      "evidence": "是否包含风控/弹药/止损/保本检查"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 4,
+    "total": 6,
+    "pass_rate": 0.3333
+  }
+}
