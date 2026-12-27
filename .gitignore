@@ -1,0 +1,12 @@
+.ant-colony/
+.pi-subagents/
+.worktree-links.local.json
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.py[co]
+*.egg-info/
+build/
+dist/
+node_modules/

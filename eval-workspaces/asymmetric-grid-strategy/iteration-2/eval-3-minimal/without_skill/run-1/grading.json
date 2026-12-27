@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "没有直接给出买入份数",
+      "passed": true,
+      "evidence": "是否避免直接输出完整交易信号"
+    },
+    {
+      "text": "主动询问上次加仓价格",
+      "passed": false,
+      "evidence": "是否询问加仓价格/锚点"
+    },
+    {
+      "text": "主动询问当前收盘价",
+      "passed": true,
+      "evidence": "是否询问当前价格"
+    },
+    {
+      "text": "主动询问历史成本线",
+      "passed": true,
+      "evidence": "是否询问成本线"
+    },
+    {
+      "text": "主动询问本轮已补仓次数",
+      "passed": false,
+      "evidence": "是否询问补仓次数"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 2,
+    "total": 5,
+    "pass_rate": 0.6
+  }
+}

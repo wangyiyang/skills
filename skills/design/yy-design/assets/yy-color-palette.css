@@ -1,0 +1,43 @@
+/** 翊行代码 VI v2.1 · 三色系统 */
+:root {
+  --yy-carbon-black: #0A0A0A;
+  --yy-carbon-black-rgb: 10, 10, 10;
+  --yy-off-white: #FAFAFA;
+  --yy-off-white-rgb: 250, 250, 250;
+  --yy-terminal-green: #00E676;
+  --yy-terminal-green-rgb: 0, 230, 118;
+
+  --yy-text-primary: var(--yy-carbon-black);
+  --yy-text-secondary: rgba(var(--yy-carbon-black-rgb), 0.6);
+  --yy-text-muted: rgba(var(--yy-carbon-black-rgb), 0.4);
+  --yy-bg-primary: var(--yy-off-white);
+  --yy-bg-dark: var(--yy-carbon-black);
+  --yy-border-light: rgba(var(--yy-carbon-black-rgb), 0.1);
+  --yy-accent: var(--yy-terminal-green);
+}
+
+.yy-theme-light {
+  background: var(--yy-off-white);
+  color: var(--yy-carbon-black);
+}
+
+.yy-theme-dark {
+  background: var(--yy-carbon-black);
+  color: var(--yy-off-white);
+}
+
+.yy-signal {
+  width: 0.5rem;
+  aspect-ratio: 1;
+  background: var(--yy-terminal-green);
+  border-radius: 1px;
+}
+
+.yy-link {
+  color: var(--yy-terminal-green);
+  text-decoration: none;
+}
+
+.yy-link:hover {
+  text-decoration: underline;
+}

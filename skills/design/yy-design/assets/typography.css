@@ -1,0 +1,9 @@
+/** 翊行代码 VI v2.1 · 兼容入口 */
+@import url('./yy-typography.css');
+
+:root {
+  --font-heading-zh: var(--yy-font-zh);
+  --font-body-zh: var(--yy-font-zh);
+  --font-sans-en: var(--yy-font-en);
+  --font-mono: var(--yy-font-mono);
+}

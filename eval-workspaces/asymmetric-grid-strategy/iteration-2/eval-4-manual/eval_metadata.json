@@ -1,0 +1,6 @@
+{
+  "eval_id": 4,
+  "eval_name": "strategy-manual-generation",
+  "prompt": "帮我写一份中证500ETF的非对称网格策略手册，我现在持有 400 份，成本 0.95，当前 0.90。",
+  "assertions": []
+}

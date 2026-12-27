@@ -1,0 +1,6 @@
+{
+  "eval_id": 2,
+  "eval_name": "sell-signal-natural-language",
+  "prompt": "我持有 400 份中证500ETF，成本 0.95 元，上次 7 月 10 日在 0.810 元加仓，今天收盘 0.891 元，我应该卖出多少？",
+  "assertions": []
+}

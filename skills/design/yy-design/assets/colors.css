@@ -1,0 +1,8 @@
+/** 翊行代码 VI v2.1 · 兼容入口 */
+@import url('./yy-color-palette.css');
+
+:root {
+  --color-primary: var(--yy-carbon-black);
+  --color-background: var(--yy-off-white);
+  --color-accent: var(--yy-terminal-green);
+}

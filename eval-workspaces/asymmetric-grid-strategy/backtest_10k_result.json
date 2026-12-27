@@ -1,0 +1,210 @@
+[
+  {
+    "initial_value": 10000.0,
+    "initial_shares": 1400,
+    "initial_price": 7.0218,
+    "cost_line": 7.0218,
+    "v0": 9830.59,
+    "ammo": 29491.77,
+    "total_capital": 39322.36,
+    "final_shares": 0,
+    "final_cash": 39320.99,
+    "final_value": 39320.99,
+    "profit": -1.36,
+    "total_return_pct": -0.0,
+    "buy_and_hold_return_pct": 10.23,
+    "excess_return_pct": -10.23,
+    "trades": [
+      {
+        "date": "2025-12-11",
+        "action": "SELL_ALL",
+        "shares_delta": -1400,
+        "price": 7.0209,
+        "amount": 9829.22,
+        "shares_after": 1400,
+        "cash_after": 39320.99,
+        "note": "breakeven floor"
+      }
+    ],
+    "trade_count": 1,
+    "buy_count": 0,
+    "sell_count": 0,
+    "scenario": "当前成本（刚买入）",
+    "grid_pct": 0.05
+  },
+  {
+    "initial_value": 10000.0,
+    "initial_shares": 1400,
+    "initial_price": 7.0218,
+    "cost_line": 7.0218,
+    "v0": 9830.59,
+    "ammo": 29491.77,
+    "total_capital": 39322.36,
+    "final_shares": 0,
+    "final_cash": 39320.99,
+    "final_value": 39320.99,
+    "profit": -1.36,
+    "total_return_pct": -0.0,
+    "buy_and_hold_return_pct": 10.23,
+    "excess_return_pct": -10.23,
+    "trades": [
+      {
+        "date": "2025-12-11",
+        "action": "SELL_ALL",
+        "shares_delta": -1400,
+        "price": 7.0209,
+        "amount": 9829.22,
+        "shares_after": 1400,
+        "cash_after": 39320.99,
+        "note": "breakeven floor"
+      }
+    ],
+    "trade_count": 1,
+    "buy_count": 0,
+    "sell_count": 0,
+    "scenario": "当前成本（刚买入）",
+    "grid_pct": 0.1
+  },
+  {
+    "initial_value": 10000.0,
+    "initial_shares": 1400,
+    "initial_price": 7.0218,
+    "cost_line": 7.3729,
+    "v0": 9830.59,
+    "ammo": 29491.77,
+    "total_capital": 39813.89,
+    "final_shares": 0,
+    "final_cash": 39794.64,
+    "final_value": 39794.64,
+    "profit": -19.25,
+    "total_return_pct": -0.05,
+    "buy_and_hold_return_pct": 4.98,
+    "excess_return_pct": -5.03,
+    "trades": [
+      {
+        "date": "2025-12-29",
+        "action": "SELL_ALL",
+        "shares_delta": -1400,
+        "price": 7.3592,
+        "amount": 10302.87,
+        "shares_after": 1400,
+        "cash_after": 39794.64,
+        "note": "breakeven floor"
+      }
+    ],
+    "trade_count": 1,
+    "buy_count": 0,
+    "sell_count": 0,
+    "scenario": "成本比现价高5%",
+    "grid_pct": 0.05
+  },
+  {
+    "initial_value": 10000.0,
+    "initial_shares": 1400,
+    "initial_price": 7.0218,
+    "cost_line": 7.3729,
+    "v0": 9830.59,
+    "ammo": 29491.77,
+    "total_capital": 39813.89,
+    "final_shares": 0,
+    "final_cash": 39794.64,
+    "final_value": 39794.64,
+    "profit": -19.25,
+    "total_return_pct": -0.05,
+    "buy_and_hold_return_pct": 4.98,
+    "excess_return_pct": -5.03,
+    "trades": [
+      {
+        "date": "2025-12-29",
+        "action": "SELL_ALL",
+        "shares_delta": -1400,
+        "price": 7.3592,
+        "amount": 10302.87,
+        "shares_after": 1400,
+        "cash_after": 39794.64,
+        "note": "breakeven floor"
+      }
+    ],
+    "trade_count": 1,
+    "buy_count": 0,
+    "sell_count": 0,
+    "scenario": "成本比现价高5%",
+    "grid_pct": 0.1
+  },
+  {
+    "initial_value": 10000.0,
+    "initial_shares": 1400,
+    "initial_price": 7.0218,
+    "cost_line": 7.724,
+    "v0": 9830.59,
+    "ammo": 29491.77,
+    "total_capital": 40305.42,
+    "final_shares": 0,
+    "final_cash": 40178.22,
+    "final_value": 40178.22,
+    "profit": -127.2,
+    "total_return_pct": -0.32,
+    "buy_and_hold_return_pct": 0.21,
+    "excess_return_pct": -0.52,
+    "trades": [
+      {
+        "date": "2025-12-26",
+        "action": "SELL",
+        "shares_delta": -200,
+        "price": 7.3904,
+        "amount": 1478.08,
+        "shares_after": 1200,
+        "cash_after": 30969.85,
+        "note": "sell_grid_1"
+      },
+      {
+        "date": "2026-03-20",
+        "action": "SELL_ALL",
+        "shares_delta": -1200,
+        "price": 7.6736,
+        "amount": 9208.37,
+        "shares_after": 1200,
+        "cash_after": 40178.22,
+        "note": "trailing stop high=8.5823"
+      }
+    ],
+    "trade_count": 2,
+    "buy_count": 0,
+    "sell_count": 1,
+    "scenario": "成本比现价高10%",
+    "grid_pct": 0.05
+  },
+  {
+    "initial_value": 10000.0,
+    "initial_shares": 1400,
+    "initial_price": 7.0218,
+    "cost_line": 7.724,
+    "v0": 9830.59,
+    "ammo": 29491.77,
+    "total_capital": 40305.42,
+    "final_shares": 0,
+    "final_cash": 40234.87,
+    "final_value": 40234.87,
+    "profit": -70.55,
+    "total_return_pct": -0.18,
+    "buy_and_hold_return_pct": 0.21,
+    "excess_return_pct": -0.38,
+    "trades": [
+      {
+        "date": "2026-03-20",
+        "action": "SELL_ALL",
+        "shares_delta": -1400,
+        "price": 7.6736,
+        "amount": 10743.1,
+        "shares_after": 1400,
+        "cash_after": 40234.87,
+        "note": "trailing stop high=8.5823"
+      }
+    ],
+    "trade_count": 1,
+    "buy_count": 0,
+    "sell_count": 0,
+    "scenario": "成本比现价高10%",
+    "grid_pct": 0.1
+  }
+]
