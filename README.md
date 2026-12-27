@@ -44,6 +44,10 @@ npx skills add wangyiyang/skills --skill yy-design
 - [金融技能分发包](packages/asymmetric-grid-strategy.skill) · [网格策略回测与评测](eval-workspaces/asymmetric-grid-strategy/)（仅供研究参考）
 - [写作原创性评测](eval-workspaces/content-originality-check/) · [维护与测试](AGENTS.md)
 
+## 关注公众号
+
+![微信公众号二维码](https://www.wangyiyang.cc/images/qrcode.jpg)
+
 ## 许可
 
 写作仓库迁入的内容保留 [MIT 许可](skills/writing/LICENSE)。该许可不覆盖其他领域；本仓库不另行授予统一许可。

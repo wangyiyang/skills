@@ -44,6 +44,10 @@ The default scope is the current project. Use `-a codex` to select an agent or `
 - [Finance skill package](packages/asymmetric-grid-strategy.skill) · [Grid strategy backtests and evaluations](eval-workspaces/asymmetric-grid-strategy/) (research only)
 - [Writing evaluations](eval-workspaces/content-originality-check/) · [Maintenance and tests](AGENTS.md)
 
+## Follow the WeChat Official Account
+
+![WeChat Official Account QR code](https://www.wangyiyang.cc/images/qrcode.jpg)
+
 ## Licensing
 
 Material imported from the writing repository retains its [MIT license](skills/writing/LICENSE). It does not apply to the other domains. There is no repository-wide license grant.
