@@ -33,6 +33,7 @@ The default scope is the current project. Use `-a codex` to select an agent or `
 | Development | [issue-worktree](skills/dev/issue-worktree/SKILL.md) | Create a branch and worktree for a GitHub or Linear issue |
 | Development | [prompt-engineering](skills/dev/prompt-engineering/SKILL.md) | Write and refine prompts, commands, and agent instructions |
 | Finance | [asymmetric-grid-strategy](skills/fin/asymmetric-grid-strategy/SKILL.md) | Calculate asymmetric grid signals from positions and prices |
+| Design | [ai-cockpit](skills/design/ai-cockpit/SKILL.md) | Build an offline AI capability cockpit for executive briefings from three visual tiers |
 | Design | [yy-design](skills/design/yy-design/SKILL.md) | Create and review prototypes, slide decks, animations, and infographics |
 | Writing | [content-originality-check](skills/writing/content-originality-check/SKILL.md) | Review and revise drafts for originality before publication |
 | Writing | [notion-to-blog](skills/writing/notion-to-blog/SKILL.md) | Turn Notion pages into Jekyll posts with images |
