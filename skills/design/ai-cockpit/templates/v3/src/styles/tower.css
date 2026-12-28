@@ -1,0 +1,424 @@
+/* ============================================================================
+   VIEWS 02 & 03: 数字员工与机器人楼层
+   ============================================================================ */
+.tower-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.tower-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+.tower-canvas.is-dragging { cursor: grabbing; }
+.tower-canvas.is-hovering { cursor: pointer; }
+
+/* Top-Center Status Telemetry Rail */
+.tower-status-bar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-subtle);
+  box-shadow: var(--shadow-float);
+  white-space: nowrap;
+}
+.ts-pill {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 3px 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.ts-pill:hover {
+  background: var(--surface-pill);
+  color: var(--ink-1);
+}
+.ts-pill.active {
+  background: var(--surface-row-active);
+  color: var(--ink-1);
+  box-shadow: inset 0 -1.5px 0 var(--cyan);
+  font-weight: 700;
+}
+.ts-pill strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-1);
+}
+.ts-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ts-dot.working { background: var(--emerald); box-shadow: 0 0 7px var(--emerald); }
+.ts-dot.waiting { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+.ts-dot.error   { background: var(--crimson); box-shadow: 0 0 7px var(--crimson); }
+.ts-dot.idle    { background: var(--ink-3); opacity: 0.75; }
+.ts-dot.done    { background: var(--cobalt-deep); box-shadow: 0 0 6px var(--cobalt-deep); }
+.ts-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--hairline-subtle);
+}
+
+/* Top-Right Department Dropdown Switcher */
+.tower-dept-wrap {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  z-index: 22;
+}
+.tower-dept-btn {
+  height: 32px;
+  padding: 0 12px;
+  background: var(--surface-glass-strong);
+  border: none;
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-subtle);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  box-shadow: var(--shadow-float);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.tower-dept-btn:hover {
+  background: var(--surface-pill-hover);
+  color: var(--cyan-text);
+}
+.tower-dept-menu {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  width: 220px;
+  padding: 5px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--surface-glass-strong);
+  border-top: 1.5px solid var(--cyan);
+  border-left: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline-subtle);
+  border-bottom: 1px solid var(--hairline-subtle);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-float);
+  z-index: 30;
+}
+.tower-dept-menu.open { display: flex; }
+.tower-dept-opt {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 6px 8px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-left: 2px solid transparent;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.tower-dept-opt:hover,
+.tower-dept-opt.active {
+  background: var(--surface-row-active);
+  color: var(--cyan-text);
+  border-left-color: var(--cyan);
+}
+.tower-dept-opt span.dm-cnt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* Left Floating Floor Elevator Dock (9F -> 1F) */
+.tower-left-dock {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  bottom: 136px;
+  width: 244px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 8px 12px;
+  border-left: 1px solid var(--hairline-strong);
+  border-top: 1px solid var(--hairline);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+.tower-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 7px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--hairline-subtle);
+  flex-shrink: 0;
+}
+.tower-dock-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-1);
+  letter-spacing: 0.04em;
+}
+.tower-dock-title::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--cyan);
+  box-shadow: 0 0 7px var(--glow-cyan);
+}
+.tower-dock-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan-text);
+}
+.tower-floor-list {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
+}
+.floor-items-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+}
+/* 楼层列表当前层高亮 */
+.floor-shaft-car {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 44px;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--surface-row-active);
+  border-left: 2.5px solid var(--cyan);
+  box-shadow: inset 0 0 0 1px var(--hairline), 0 0 14px rgba(0, 234, 255, 0.14);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.22s ease;
+  opacity: 0;
+}
+.floor-shaft-car.ready { opacity: 1; }
+.floor-item {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  padding: 6px 8px;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid rgba(130, 178, 220, 0.08);
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.floor-item:hover:not(.active) {
+  background: var(--surface-row-hover);
+  border-left-color: var(--hairline-strong);
+}
+.floor-item.active {
+  background: transparent;
+  border-left-color: transparent;
+}
+.fi-num {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+  background: var(--surface-pill);
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  transition: all 0.15s ease;
+}
+.floor-item.active .fi-num {
+  background: var(--cyan);
+  color: #030812;
+  box-shadow: 0 0 10px var(--glow-cyan);
+}
+html[data-theme="light"] .floor-item.active .fi-num {
+  color: #FFFFFF;
+}
+.fi-mid {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fi-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.floor-item.active .fi-name { color: var(--ink-1); font-weight: 700; }
+.fi-dots {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 3px;
+  overflow: hidden;
+}
+.fi-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.fi-dots i.working { background: var(--emerald); box-shadow: 0 0 4px var(--emerald); }
+.fi-dots i.waiting { background: var(--gold); }
+.fi-dots i.error   { background: var(--crimson); box-shadow: 0 0 5px var(--crimson); }
+.fi-dots i.idle    { background: var(--ink-3); opacity: 0.45; }
+.fi-dots i.done    { background: var(--cobalt-deep); }
+.fi-cnt {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.floor-item.active .fi-cnt { color: var(--cyan-text); }
+
+/* Bottom-Left Floating Live Activity Panel (动态) */
+.tower-feed-dock {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  width: 318px;
+  height: 112px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 11px;
+  border-left: 2px solid var(--cyan);
+  border-top: 1px solid var(--hairline-subtle);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+.tower-feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--hairline-subtle);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.tower-feed-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--cyan-text);
+  letter-spacing: 0.04em;
+}
+.tower-feed-rows {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px;
+  overflow: hidden;
+}
+.tower-feed-line {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 3px;
+  cursor: pointer;
+  border-left: 1.5px solid transparent;
+  transition: background-color 0.14s ease;
+}
+.tower-feed-line:hover {
+  background: var(--surface-row-hover);
+  border-left-color: var(--cyan);
+  color: var(--ink-1);
+}
+.tower-feed-line.fresh {
+  color: var(--ink-1);
+  border-left-color: var(--cyan);
+  animation: tickerSlide 0.28s ease;
+}
+.tower-feed-line.old { opacity: 0.68; }
+.tf-fl {
+  color: var(--cyan-text);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.tf-msg {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tf-st {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 12px;
+}
+.tf-st.working { color: var(--emerald); }
+.tf-st.waiting { color: var(--gold-text); }
+.tf-st.error   { color: var(--crimson-text); }
+.tf-st.done    { color: var(--cobalt); }
+.tf-st.idle    { color: var(--ink-3); }

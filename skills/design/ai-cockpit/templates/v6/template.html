@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- {{brand.title}} 离线演示。摄影棚环境光来自 Poly Haven「Studio Small 06」，采用 CC0。三维引擎 Three.js 的许可如下。
+@@license -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{brand.title}}</title>
+<style>@@css</style>
+</head>
+<body>
+<canvas id="scene" aria-label="技能和知识库三维场景"></canvas>
+<div class="veil"></div>
+<header>
+  <img src="{{brand.logo}}" alt="{{brand.company}}">
+  <h1>{{brand.title}}</h1><span class="badge">{{demo.badge}}</span>
+  <span class="space"></span><button id="pauseTour" hidden>停止巡览</button>
+  <button id="sunToggle" hidden aria-expanded="false" aria-controls="sunPanel"></button>
+  <button id="theme" aria-label="切换到浅色" title="切换到浅色"></button>
+  <button id="tools" aria-expanded="false" aria-controls="menu">演示工具</button>
+</header>
+<section id="summary" aria-label="运行概况"></section>
+<main id="overview">
+  <div id="places" aria-label="技能组"></div>
+  <button id="kbLink" data-action="library" aria-label="前往知识库"></button>
+  <section id="activity" class="cut" aria-label="今日调用"></section>
+  <section id="examples" class="cut" aria-label="重点案例"></section>
+</main>
+<div id="picks"></div>
+<div id="hover" hidden></div>
+<div id="crumb" hidden></div>
+<section id="library" aria-label="知识库" hidden></section>
+<aside id="sheet" class="cut" hidden></aside>
+<div id="menu" hidden></div>
+<aside id="sunPanel" aria-label="{{location.name}}日照" hidden>
+  <div class="solarHeading"><h2>{{location.name}}日照</h2><span id="sunDate"></span><span class="space"></span>
+    <button id="sunClose" aria-label="收起日照设置"></button>
+  </div>
+  <div class="solarStatus">
+    <strong id="sunTime"></strong><span id="sunState"></span>
+    <span class="space"></span><button id="sunLive">恢复实时</button>
+  </div>
+  <div id="sunChart"></div>
+  <input type="range" id="sunMinute" min="0" max="1439" step="1" aria-label="按{{location.name}}时间预览日照">
+  <div id="sunTimes"></div>
+  <div id="sunOptions"></div>
+  <div id="sunPosition"></div>
+</aside>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="notice" role="status"></div>
+<section id="fault" hidden aria-label="兼容显示"></section>
+<noscript>请启用 JavaScript 查看交互演示。</noscript>
+<script>@@js</script>
+</body></html>

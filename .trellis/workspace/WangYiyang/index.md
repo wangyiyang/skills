@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 0
-- **Last Active**: -
+- **Total Sessions**: 2
+- **Last Active**: 2026-12-28
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~0 | Active |
+| `journal-1.md` | ~89 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,8 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 2 | 2026-12-28 | ai-cockpit 示例主题词脱敏为 HUB 并重整分支 | `eee2527`, `dec74b0` | `feat/ai-cockpit-skill` |
+| 1 | 2026-12-28 | 沉淀 ai-cockpit 技能并开 PR | `eee2527`, `dec74b0`, `68315eb` | `feat/ai-cockpit-skill` |
 <!-- @@@/auto:session-history -->
 
 ---

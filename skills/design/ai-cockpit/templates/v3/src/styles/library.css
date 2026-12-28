@@ -1,0 +1,310 @@
+/* 知识库书壁 */
+.kb-hero-band {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 18px 8px 16px;
+  border-bottom: 1px solid var(--hairline);
+  background: linear-gradient(180deg, var(--surface-glass), transparent);
+  gap: 14px;
+  position: relative;
+}
+.kb-topic-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+  padding-right: 14px;
+  border-right: 1px solid var(--hairline-subtle);
+}
+#canvas-mini-topic {
+  width: 126px;
+  height: 36px;
+  display: block;
+}
+.kb-chip-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--cyan-text);
+}
+
+.kb-macro-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: center;
+}
+.kb-macro-item {
+  position: relative;
+  padding-left: 12px;
+  border-left: 1px solid var(--hairline-subtle);
+  min-width: 0;
+}
+.kb-macro-item::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 4px;
+  width: 2px;
+  height: 16px;
+  background: var(--cyan);
+}
+.kb-macro-item.m-amber::before { background: var(--gold); }
+.kb-macro-item.m-plasma::before { background: var(--crimson); }
+
+.kb-macro-kicker {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.kb-macro-val-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 1px 0;
+  white-space: nowrap;
+}
+.kb-big-num {
+  font-family: var(--font-mono);
+  font-size: clamp(30px, 3.0vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--ink-1);
+  transition: color 0.25s ease;
+}
+html[data-theme="dark"] .kb-big-num {
+  text-shadow: 0 0 18px rgba(0, 234, 255, 0.28);
+}
+.kb-big-num.pulse-up {
+  color: var(--cyan-text);
+  text-shadow: 0 0 24px var(--glow-cyan);
+}
+.kb-big-unit {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cyan-text);
+}
+.kb-big-unit.amber { color: var(--gold-text); }
+.kb-big-unit.plasma { color: var(--crimson-text); }
+.kb-macro-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kb-macro-sub b {
+  font-family: var(--font-mono);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.kb-recall-rail {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--hairline-subtle);
+  white-space: nowrap;
+}
+.recall-kicker {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.recall-num {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--emerald);
+  line-height: 1;
+}
+.kb-lock-badge {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-text);
+  background: var(--gold-soft);
+  border: none;
+  border-left: 2px solid var(--gold);
+  padding: 2px 8px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+.kb-lock-badge.visible { display: inline-flex; }
+
+/* Lower Dual Zone: Left 66% Tesseract Wall + Right 34% Spectrum Deck */
+.kb-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+.bookwall-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+}
+.bookwall-stage:active { cursor: grabbing; }
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.kb-controls-overlay {
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  right: 16px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.kb-ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: auto;
+}
+.domain-chip {
+  appearance: none;
+  border: none;
+  border-bottom: 1.5px solid var(--hairline-subtle);
+  background: var(--surface-glass);
+  backdrop-filter: blur(8px);
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 9.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.16s ease;
+}
+.domain-chip:hover {
+  color: var(--ink-1);
+  border-bottom-color: var(--cyan);
+}
+.domain-chip.active {
+  color: var(--cyan-text);
+  border-bottom-color: var(--cyan);
+  background: var(--cyan-soft);
+  font-weight: 700;
+}
+
+.kb-wall-legend {
+  position: absolute;
+  left: 16px;
+  bottom: 8px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-3);
+  background: var(--surface-glass);
+  padding: 4px 10px;
+  border-left: 2px solid var(--cyan);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Optical Hover Tooltip for Tesseract Wall */
+.canvas-tooltip {
+  position: absolute;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  min-width: 230px;
+  max-width: 280px;
+  background: var(--surface-glass-strong);
+  border-left: 2px solid var(--cyan);
+  border-top: 1px solid var(--hairline-strong);
+  border-right: 1px solid var(--hairline-subtle);
+  border-bottom: 1px solid var(--hairline-subtle);
+  padding: 8px 10px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-float);
+}
+.canvas-tooltip.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.canvas-tooltip.is-busy {
+  border-left-color: var(--gold);
+  border-top-color: var(--gold);
+}
+.tt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.tt-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan-text);
+}
+.tt-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+}
+.tt-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+  margin-bottom: 3px;
+}
+.tt-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.tt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 10px;
+  border-top: 1px solid var(--hairline-subtle);
+  padding-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.tt-kv span {
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  margin-right: 4px;
+}
+.tt-kv strong {
+  color: var(--ink-1);
+  font-weight: 700;
+}
+.kb-body.wall-only .bookwall-stage { flex: 1 1 auto; }
+.kb-body.wall-only .spectrum-deck { display: none; }

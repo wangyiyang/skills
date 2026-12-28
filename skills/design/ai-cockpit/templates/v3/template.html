@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{brand.title}}</title>
+<style>@@css</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-header">
+    <div class="brand-cluster">
+      <img class="brand-logo" src="{{brand.logo}}" alt="{{brand.company}}">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-title" title="{{brand.title}}">{{brand.title}}</span>
+        <span class="brand-sub" title="{{brand.company}} · {{brand.topic}}">{{brand.company}} · {{brand.topic}}</span>
+        <span class="demo-badge">{{demo.badge}}</span>
+      </div>
+    </div>
+
+    <nav class="view-switcher" role="tablist" aria-label="主视图切换">
+      <button class="view-tab active" id="tab-overview" data-view="overview" type="button" role="tab" aria-selected="true">
+        <span class="tab-idx">01</span><span>总览</span>
+      </button>
+      <button class="view-tab" id="tab-agents" data-view="staff" type="button" role="tab" aria-selected="false">
+        <span class="tab-idx">02</span><span>数字员工</span>
+      </button>
+      <button class="view-tab" id="tab-robots" data-view="bots" type="button" role="tab" aria-selected="false">
+        <span class="tab-idx">03</span><span>机器人</span>
+      </button>
+      <button class="view-tab" id="tab-kb" data-view="library" type="button" role="tab" aria-selected="false">
+        <span class="tab-idx">04</span><span>知识库</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="hud-btn cruise-on" id="btn-cruise" type="button" title="开关画面自动旋转">
+        <i class="btn-led" aria-hidden="true"></i><span id="btn-cruise-label">自动旋转</span>
+      </button>
+      <button class="hud-btn" id="btn-refresh" type="button" title="刷新当前画面">手动刷新</button>
+      <button class="hud-btn" id="btn-theme" type="button" title="切换深色或浅色外观">浅色模式</button>
+      <div class="clock-cluster">
+        <span class="clock-time" id="live-clock">--:--:--</span>
+        <span class="clock-date" id="live-date"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="optical-toast" id="optical-toast" role="status" aria-live="polite"></div>
+
+  <section class="v1-kpi-rail" id="shared-kpi-rail" aria-label="运行概况"></section>
+
+  <main class="stage-root">
+    <section class="view-panel active" id="view-overview" aria-label="总览">
+      <div class="v1-body">
+        <div class="v1-overview-stage" id="v1-overview-stage">
+          <canvas id="overview-canvas"></canvas>
+          <div class="v1-stage-top">
+            <div class="stage-focus-pill">
+              <span>技能全景</span>
+              <strong id="overview-focus-label"></strong>
+              <span style="opacity:0.65;">· 拖拽旋转 / 滚轮缩放 / 双击复位</span>
+            </div>
+            <div class="stage-top-actions">
+              <button class="hud-btn warn-btn" id="btn-jump-warn" type="button" hidden></button>
+            </div>
+          </div>
+          <div class="v1-stage-bottom">
+            <div class="overview-legend" id="overview-legend"></div>
+          </div>
+        </div>
+
+        <aside class="v1-right-deck" aria-label="技能分组与详情">
+          <div class="v1-group-zone">
+            <div class="deck-head-bar">
+              <div class="deck-title">
+                <span>业务分组与技能</span>
+                <span class="deck-title-tag" id="group-count-tag"></span>
+              </div>
+              <div class="quick-filter-pills" id="v1-quick-filters" role="tablist" aria-label="快捷筛选"></div>
+            </div>
+            <div class="domain-grid" id="domain-grid" role="tablist" aria-label="技能分组"></div>
+            <div class="skill-list-wrap" id="skill-list" role="listbox" aria-label="技能清单"></div>
+          </div>
+
+          <div class="v1-detail-cabin" id="skill-detail-cabin" data-status="ok" aria-label="技能详情">
+            <div class="deck-head-bar">
+              <div class="deck-title">
+                <span>技能详情</span>
+                <span class="detail-status-tag" id="det-status"></span>
+              </div>
+              <div class="step-controls">
+                <span class="detail-counter" id="det-counter"></span>
+                <button class="step-btn" id="btn-skill-prev" type="button" title="上一技能">&lt;</button>
+                <button class="step-btn" id="btn-skill-next" type="button" title="下一技能">&gt;</button>
+              </div>
+            </div>
+            <div class="detail-head">
+              <div class="detail-id-wrap">
+                <span class="detail-code-pill" id="det-code"></span>
+                <span class="detail-name" id="det-name"></span>
+              </div>
+            </div>
+            <div class="detail-meta-row">
+              <span id="det-domain"></span>
+              <span id="det-qps-note" style="font-family:var(--font-mono);"></span>
+            </div>
+            <div class="detail-quad">
+              <div class="dq-cell"><span class="dq-lbl">总调用</span><span class="dq-val" id="det-calls"></span></div>
+              <div class="dq-cell"><span class="dq-lbl">每秒请求</span><span class="dq-val" id="det-qps"></span></div>
+              <div class="dq-cell"><span class="dq-lbl">成功率</span><span class="dq-val accent" id="det-rate"></span></div>
+              <div class="dq-cell"><span class="dq-lbl">平均耗时</span><span class="dq-val" id="det-ms"></span></div>
+            </div>
+            <div class="detail-diag" id="det-diag"></div>
+            <div class="neural-ticker" aria-label="动态">
+              <div class="ticker-head">
+                <span class="ticker-title"><span>◈</span>动态</span>
+                <span class="ticker-meta" id="ticker-rate">实时更新</span>
+              </div>
+              <div class="ticker-rows" id="neural-ticker-rows"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view-panel" id="view-agents" aria-label="数字员工楼层">
+      <div class="tower-view" id="tower-agents-root"></div>
+    </section>
+    <section class="view-panel" id="view-robots" aria-label="机器人楼层">
+      <div class="tower-view" id="tower-robots-root"></div>
+    </section>
+
+    <section class="view-panel" id="view-kb" aria-label="知识库">
+      <div class="kb-hero-band" id="kb-hero-band"></div>
+      <div class="kb-body">
+        <div class="bookwall-stage" id="bookwall-stage">
+          <canvas class="stage-canvas" id="canvas-bookwall"></canvas>
+          <div class="kb-controls-overlay">
+            <div class="kb-ctrl-group" id="kb-cat-filter"></div>
+            <div class="kb-ctrl-group" id="kb-sort-ctrl"></div>
+          </div>
+          <div class="kb-wall-legend" id="kb-wall-legend"></div>
+          <div class="canvas-tooltip" id="kb-tooltip"></div>
+        </div>
+        <aside class="spectrum-deck" id="spectrum-deck" aria-label="知识分布与增量趋势"></aside>
+      </div>
+    </section>
+  </main>
+</div>
+<script>@@js</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+#crumb{position:fixed;top:calc(var(--top) + 1.5vh);left:1.8vw;display:flex;align-items:center;gap:1rem;font-size:1.02rem;letter-spacing:.05em;text-shadow:0 1px 6px #000,0 0 12px #000;font-weight:550}
+#crumb button{gap:.27rem;text-shadow:inherit}
+#crumb i{font-style:normal;opacity:.66}
+#sheet{top:calc(var(--top) + 1.05vh);bottom:5.55vh;right:1.25vw;width:29.05vw;padding:2.38vh 2.19vw 3.3vh;display:flex;flex-direction:column;background:linear-gradient(135deg,var(--accent),transparent 26%,var(--cyan) 47%,transparent 69%,var(--accent))}
+#sheet:after{background:linear-gradient(135deg,transparent .66rem,var(--accent) .72rem .81rem,transparent .87rem),linear-gradient(225deg,transparent .67rem,var(--cyan) .71rem .8rem,transparent .87rem),linear-gradient(45deg,transparent .67rem,var(--cyan) .71rem .81rem,transparent .87rem),linear-gradient(-45deg,transparent .67rem,var(--accent) .71rem .81rem,transparent .87rem),linear-gradient(90deg,transparent,var(--accent) 6%,transparent 72%,var(--cyan)) left top/100% 1px no-repeat}
+.panelHeader h2{font-size:1.57rem;line-height:1.42;font-weight:600;letter-spacing:.06em}
+.close{font-size:1.24rem;width:1.9rem;height:1.9rem;margin-right:-.4rem}
+.hint{display:flex;align-items:center;gap:1rem;color:var(--dim);padding:.49vh 0 1.12vh;border-bottom:1px solid var(--rim)}
+.hint span:before,.metrics span:before{content:"";display:inline-block;vertical-align:middle;height:.78em;width:1px;background:var(--line);margin-right:1.1rem}
+.hint b{color:var(--accent);font-size:1.14em;font-weight:560}
+.skillRows{padding:1vh 0}
+.skillRows button{position:relative;gap:.56rem;width:100%;height:4.72vh;font-size:1.04rem;justify-content:space-between;border-bottom:1px solid var(--line)}
+.skillRows button:hover{background:var(--soft)}
+.skillRows b{font-weight:490;min-width:3.24rem;text-align:right}
+.skillRows button>span:first-child{text-align:left;flex:1;letter-spacing:.018em}
+.skillRows button svg{font-size:.86rem}
+.skillRows button[aria-pressed=true]{border-color:transparent;color:var(--text)}
+.skillRows button[aria-pressed=true]:before{content:"";position:absolute;inset:0 -.98rem -.03rem;border-radius:.3rem;background:linear-gradient(90deg,#ffe0732b,#d38c1417);box-shadow:0 0 8px 1px #ffc12696,inset 0 0 14px 1px #ffcd4d6a;border:1px solid var(--accent);z-index:-1}
+.skillRows button[aria-pressed=true] b,.skillRows button[aria-pressed=true] svg{color:var(--accent)}
+.status{color:var(--green);font-size:.86rem;gap:.45rem}
+.status i{width:.49em;height:.49em;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor}
+.status.warn{color:var(--warn)}
+.status.busy{color:var(--accent)}
+.groupList .skillRows button{height:8.27vh;font-size:1.02rem}
+.groupList .skillRows .status{width:4rem;font-size:max(12px,.79rem)}
+.groupList .skillRows{padding-top:2.2vh}
+.detail{border-top:1px solid var(--rim);margin-top:1.26vh;padding-top:1.09vh;display:flex;flex:1;flex-direction:column;justify-content:space-between;min-height:0}
+.skillName{justify-content:space-between;gap:.78rem}
+.skillName h3{font-size:1.31rem;line-height:1.42}
+.owner{color:var(--dim);font-size:.96rem}
+.fact{margin:.49vh 0;letter-spacing:.02em;font-size:1.12rem}
+.fact b{font-size:1.35em}
+.fact.warn{color:var(--warn)}
+.metrics{border-block:1px solid var(--line);display:flex;align-items:center;gap:.58rem;font-size:.9rem;height:4.68vh;color:var(--dim)}
+.metrics span{margin-left:auto}
+.metrics strong{color:var(--text);font-size:1.14rem;font-weight:580}
+.detail figure{height:7.1vh;min-height:2rem;margin:.87vh 0 1.61vh}
+.detail .primary{width:100%;height:4.83vh;font-size:1.08rem;letter-spacing:.06em}
+.marker span{padding:.03rem .6rem;height:auto;font-size:.92rem;clip-path:polygon(.35rem 0,calc(100% - .35rem) 0,100% .35rem,100% calc(100% - .35rem),calc(100% - .35rem) 100%,.35rem 100%,0 calc(100% - .35rem),0 .35rem)}
+.marker span:before{inset:1px}
+.marker.selected{z-index:3;filter:drop-shadow(0 0 .23rem #ffaa4055)}
+.marker.selected span{display:block;padding:.37rem 1.45rem;text-align:left;font-size:1rem}
+.marker.selected strong{display:block;border-bottom:1px solid var(--line);font-size:1.34rem;margin-bottom:.14rem;letter-spacing:.045em;font-weight:550}
+.marker.selected b{color:var(--accent);font-size:1.13rem}
+.marker.selected i:after{width:.85rem;height:.85rem;background:var(--accent);border:2px solid #fff}
+@media(max-aspect-ratio:3/2){#sheet{width:31vw;padding-inline:2vw}}
+.skillRows button .rowTitle{display:flex;align-items:center;gap:.63rem}
+.rowTitle i{color:var(--dim);font-size:max(12px,.73rem);letter-spacing:.03em;font-variant-numeric:tabular-nums;font-style:normal}
+.skillRows button[aria-pressed=true] .rowTitle i{color:var(--accent)}
+.groupList .skillRows button{display:grid;grid-template-columns:1fr 3.97rem 3.25rem .94rem;align-content:center;gap:.29vh .34rem;height:9.46vh}
+.groupList .skillRows button small,.groupList .skillRows button em{grid-column:1/-1;justify-self:start;color:var(--dim);font-size:.84rem;margin-left:1.68rem}
+.groupList .skillRows button em{font-size:.9rem;color:var(--text);white-space:normal;text-align:left;margin-block:.32vh}
+.groupList .skillRows.filtered button{height:auto;min-height:13.83vh;padding-block:1.5vh;row-gap:.59vh}
+#sheet.groupList.short{bottom:auto;padding-bottom:2vh}
+#sheet.inspector.short{bottom:auto}
+.inspector.short .detail{min-height:34.5vh}
+.fact{line-height:1.39}
+@media(max-width:1400px){
+  .groupList .skillRows button{font-size:.98rem}
+  .rowTitle i{font-size:max(12px,.69rem)}
+}

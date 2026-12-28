@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{brand.title}}</title>
+<style>@@css</style>
+</head>
+<body>
+<canvas id="scene" aria-label="技能和知识库三维场景"></canvas>
+<canvas id="labels" aria-hidden="true"></canvas>
+<div class="fade-top"></div>
+<div class="fade-bottom"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="layer">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-logo"><img src="{{brand.logo}}" alt="{{brand.company}}"></div>
+      <div class="brand-titles">
+        <div class="brand-main"><span title="{{brand.title}}">{{brand.title}}</span><span class="brand-tag">{{demo.badge}}</span></div>
+        <div class="brand-sub"><span class="live-dot"></span><span id="live-clock"></span><span>· {{brand.company}}</span></div>
+      </div>
+    </div>
+    <nav class="view-switch" aria-label="视图切换">
+      <button class="view-btn active" id="btn-view-overview" data-view="overview" title="快捷键 1"><span class="view-num">01</span><span>工作台能力总览</span></button>
+      <button class="view-btn" id="btn-view-kb" data-view="library" title="快捷键 2"><span class="view-num">02</span><span>知识库</span></button>
+    </nav>
+    <div class="tools">
+      <button class="tool-btn active" id="btn-autopilot" title="切换自动巡览"><span>自动巡览</span></button>
+      <button class="tool-btn" id="btn-theme" title="切换深色与浅色主题"><span id="theme-label">浅色模式</span></button>
+      <button class="tool-btn" id="btn-tools" aria-expanded="false" aria-controls="demo-menu">演示工具</button>
+      <div id="demo-menu" hidden>
+        <button class="tool-btn" id="btn-simulate" title="模拟调用增量与知识入库，结果会标明模拟">模拟增量</button>
+        <button class="tool-btn" id="btn-scan" title="刷新态势并重播扫描">扫描刷新</button>
+        <button class="tool-btn" id="btn-audio" title="切换提示音效"><span id="audio-label">音效关</span></button>
+      </div>
+    </div>
+  </header>
+  <section class="kpi" aria-label="核心运行指标">
+    <div class="kpi-strip" id="kpi-overview"></div>
+    <div class="kpi-strip hidden" id="kpi-kb"></div>
+  </section>
+  <main class="workspace">
+    <aside class="panel" id="skills-panel" aria-label="技能分组目录">
+      <div class="panel-head">
+        <div class="panel-name"><span class="panel-title">技能分组目录</span><span class="panel-tag" id="skill-count"></span></div>
+        <div class="head-actions">
+          <button class="mini-btn" id="btn-expand-all-groups">全部展开</button>
+          <button class="mini-btn" id="toggle-ov-left">收折</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="skill-filter-bar">
+          <div class="filter-pills" id="skill-status-pills">
+            <button class="filter-pill active" data-st="all" id="pill-all">全部</button>
+            <button class="filter-pill" data-st="abnormal" id="pill-abnormal">异常</button>
+            <button class="filter-pill warn-pill" data-st="warn" id="pill-warn">告警</button>
+          </div>
+          <button class="mini-btn" id="btn-reset-overview">全景</button>
+        </div>
+        <div class="skill-list" id="skill-tree-list"></div>
+        <div class="activity">
+          <div class="feed-head"><span>实时运行动态</span><span id="feed-side"></span></div>
+          <div class="feed-list" id="dispatch-list"></div>
+        </div>
+      </div>
+    </aside>
+    <aside class="panel" id="detail-panel" aria-label="技能运行详情">
+      <div class="panel-head">
+        <div class="panel-name"><span class="panel-tag" id="ins-code"></span><span class="panel-title" id="ins-name"></span></div>
+        <div class="head-actions">
+          <button class="mini-btn warn-btn" id="btn-lock-alert">告警</button>
+          <button class="mini-btn" id="btn-prev-skill" title="上一技能">&lt;</button>
+          <button class="mini-btn" id="btn-next-skill" title="下一技能">&gt;</button>
+          <button class="mini-btn" id="toggle-ov-right">收折</button>
+        </div>
+      </div>
+      <div class="panel-body detail-body">
+        <div class="detail-owner"><span class="owner" id="ins-owner"></span><span class="status-pill" id="ins-status"></span></div>
+        <div class="stats">
+          <div class="stat"><div class="stat-label">今日调用</div><div class="stat-value" id="ins-calls"></div></div>
+          <div class="stat"><div class="stat-label">实时 QPS</div><div class="stat-value gold" id="ins-qps"></div></div>
+          <div class="stat"><div class="stat-label">成功率</div><div class="stat-value" id="ins-rate"></div></div>
+          <div class="stat"><div class="stat-label">平均耗时</div><div class="stat-value" id="ins-ms"></div></div>
+        </div>
+        <div class="sources" id="sources">
+          <div class="sources-head"><span>调用来源占比</span></div>
+          <div class="sources-bar">
+            <div class="from-staff" id="bar-staff"></div>
+            <div class="from-bots" id="bar-bots"></div>
+            <div class="from-people" id="bar-people"></div>
+          </div>
+          <div class="sources-legend">
+            <span><i class="swatch" style="background:var(--gold)"></i>数字员工 <b id="pct-staff"></b></span>
+            <span><i class="swatch" style="background:var(--cyan)"></i>机器人 <b id="pct-bots"></b></span>
+            <span><i class="swatch" style="background:rgba(148,163,184,0.75)"></i>人工 <b id="pct-people"></b></span>
+          </div>
+        </div>
+        <div class="wave">
+          <canvas id="skill-wave-canvas"></canvas>
+          <div class="wave-legend"><span>调用量</span><span>耗时</span></div>
+        </div>
+        <div class="summary" id="ins-summary"></div>
+      </div>
+    </aside>
+    <aside class="panel hidden" id="library-filter" aria-label="单位筛选与排序">
+      <div class="filter-row"></div>
+      <div class="filter-hint">
+        <span>拖拽旋转视角 · 滚轮缩放 · 点击书架查看详情</span>
+        <button class="mini-btn" id="btn-focus-top">定位最多</button>
+        <button class="mini-btn" id="btn-focus-tail">对比最少</button>
+      </div>
+    </aside>
+    <aside class="panel hidden" id="library-panel" aria-label="知识库维度分析">
+      <div class="panel-head">
+        <div class="panel-name"><span class="panel-title">知识库维度分析</span><span class="panel-tag" id="library-count"></span></div>
+        <div class="head-actions">
+          <button class="mini-btn" id="btn-kb-reset">返回全局</button>
+          <button class="mini-btn" id="toggle-kb-right">收折</button>
+        </div>
+      </div>
+      <div class="library-scroll">
+        <div class="scope">
+          <div class="scope-info"><div class="scope-name" id="kb-scope-name"></div><div class="scope-sub" id="kb-scope-sub"></div></div>
+          <span class="status-pill ok" id="kb-scope-fill">全景</span>
+        </div>
+        <div class="section" id="mix-section">
+          <div class="section-head"><span class="section-title">属性维度分布</span><span id="mix-scope"></span><div class="tab-row" id="dim-tabs"></div></div>
+          <div class="mix"><canvas id="radar"></canvas><div class="mix-bars" id="kb-spectral-bars"></div></div>
+        </div>
+        <div class="section" id="trend-section">
+          <div class="section-head"><span class="section-title">容量与条数增量趋势</span><div class="tab-row" id="range-tabs"></div></div>
+          <div class="trend"><canvas id="trend"></canvas><div class="trend-tip" id="trend-tip"></div></div>
+        </div>
+        <div class="section" id="docs-section">
+          <div class="section-head"><span class="section-title" id="kb-docs-heading">高频引用文档</span><span class="panel-tag" id="docs-count"></span></div>
+          <div class="docs" id="kb-doc-samples"></div>
+        </div>
+        <div class="intake" id="intake-bar"><span id="intake-text">入库动态会显示在这里</span><span>演示</span></div>
+      </div>
+    </aside>
+    <div id="compat-list" hidden></div>
+  </main>
+</div>
+<script>@@js</script>
+</body>
+</html>

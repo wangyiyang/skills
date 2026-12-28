@@ -1,0 +1,17 @@
+{
+  "name": "ai-cockpit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "shoot": "node scripts/shoot.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test --test-concurrency=1 tests/browser/*.test.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.27.1",
+    "playwright": "1.58.2",
+    "three": "0.180.0"
+  }
+}

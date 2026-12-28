@@ -1,0 +1,37 @@
+@media (max-width: 1366px), (max-height: 760px) {
+  .topbar { height: 46px; padding: 0 14px; gap: 8px; }
+  .brand-main { font-size: 13.5px; }
+  .brand-tag { display: none; }
+  .view-btn { padding: 4px 12px; font-size: 12px; }
+  .tool-btn { padding: 4px 8px; height: 28px; }
+  .kpi { padding: 7px 14px 0; }
+  .kpi-strip { gap: 10px; }
+  .kpi-card { padding: 7px 11px 8px; }
+  .kpi-num { font-size: 22px; }
+  .kpi-num.hero { font-size: 28px; }
+  #skills-panel { left: 14px; bottom: 12px; width: 312px; }
+  .skill-list { max-height: min(296px, calc(100vh - 282px)); }
+  #detail-panel { right: 14px; bottom: 12px; width: 338px; }
+  #detail-panel .mini-btn { padding: 2px 5px; }
+  #library-filter { left: 14px; bottom: 12px; max-width: calc(100vw - 358px); padding: 7px 11px; }
+  #library-panel { right: 14px; top: 8px; bottom: 12px; width: 324px; }
+  #library-panel .panel-head { padding: 8px 11px 7px; }
+  .library-scroll { padding: 8px 11px 9px; gap: 7px; }
+  .scope { padding: 6px 9px; }
+  .section { padding-top: 7px; }
+  .section-head { margin-bottom: 5px; }
+  .tab-chip { padding: 2px 5px; font-size: 12px; }
+  .mix { grid-template-columns: 82px minmax(0, 1fr); gap: 8px; }
+  #radar { width: 82px; height: 82px; }
+  .mix-bars { gap: 3px; }
+  .trend { height: 74px; }
+  .docs { gap: 4px; }
+  .doc { padding: 5px 7px; gap: 2px; }
+  .intake { padding: 4px 8px; }
+  .wave { height: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+  *, *::before, *::after { transition-duration: 0.08s !important; }
+}

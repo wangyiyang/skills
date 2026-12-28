@@ -33,6 +33,7 @@ npx skills add wangyiyang/skills --skill yy-design
 | 开发 | [issue-worktree](skills/dev/issue-worktree/SKILL.md) | 从 GitHub 或 Linear Issue 创建分支和工作树 |
 | 开发 | [prompt-engineering](skills/dev/prompt-engineering/SKILL.md) | 编写和改进提示词、命令及 Agent 指令 |
 | 金融 | [asymmetric-grid-strategy](skills/fin/asymmetric-grid-strategy/SKILL.md) | 根据持仓和价格计算非对称网格策略信号 |
+| 设计 | [ai-cockpit](skills/design/ai-cockpit/SKILL.md) | 用三档模板制作给领导汇报的 AI 能力驾驶舱，离线可演示 |
 | 设计 | [yy-design](skills/design/yy-design/SKILL.md) | 制作和评审交互原型、幻灯片、动画与信息图 |
 | 写作 | [content-originality-check](skills/writing/content-originality-check/SKILL.md) | 在发布前检查稿件原创性并提出修改建议 |
 | 写作 | [notion-to-blog](skills/writing/notion-to-blog/SKILL.md) | 将 Notion 页面转换为带图片的 Jekyll 文章 |
