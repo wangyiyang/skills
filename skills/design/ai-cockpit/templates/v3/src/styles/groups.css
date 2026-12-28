@@ -1,0 +1,216 @@
+/* RIGHT 37%: DOMAIN GROUPING + SKILL LIST + TELEMETRY DETAIL DECK */
+.v1-right-deck {
+  width: 37%;
+  min-width: 428px;
+  max-width: 536px;
+  flex-shrink: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px 10px 16px;
+  border-left: 1px solid var(--hairline-strong);
+  background: linear-gradient(180deg, var(--surface-glass), rgba(3, 8, 18, 0.48));
+  position: relative;
+  gap: 9px;
+  overflow: hidden;
+}
+html[data-theme="light"] .v1-right-deck {
+  background: linear-gradient(180deg, rgba(248, 251, 255, 0.92), rgba(238, 244, 250, 0.78));
+}
+.v1-right-deck::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--cyan) 0px,
+    var(--cyan) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.deck-head-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--hairline-subtle);
+  flex-shrink: 0;
+}
+.deck-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-1);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.deck-title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--glow-cyan);
+  flex-shrink: 0;
+}
+.deck-title-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cyan-text);
+}
+.quick-filter-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.qf-pill {
+  appearance: none;
+  height: 23px;
+  padding: 0 8px;
+  background: transparent;
+  border: 1px solid var(--hairline-subtle);
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.qf-pill:hover {
+  color: var(--ink-1);
+  border-color: var(--hairline-strong);
+}
+.qf-pill.active {
+  color: var(--cyan-text);
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+  font-weight: 700;
+}
+.qf-pill.warn-qf {
+  color: var(--crimson-text);
+  border-color: rgba(255, 51, 85, 0.42);
+}
+.qf-pill.warn-qf.active {
+  background: var(--crimson-soft);
+  border-color: var(--crimson);
+  color: var(--crimson-text);
+  font-weight: 700;
+}
+
+/* Upper Zone: Domain Groups + Skill List */
+.v1-group-zone {
+  flex: 1.12 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* 6-Domain Compact Tactical Grid (3 cols x 2 rows) */
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  flex-shrink: 0;
+}
+.domain-tile {
+  position: relative;
+  appearance: none;
+  text-align: left;
+  padding: 6px 8px 5px 9px;
+  background: var(--surface-pill);
+  border: none;
+  border-top: 1px solid var(--hairline-subtle);
+  border-bottom: 1px solid var(--hairline-subtle);
+  border-left: 2px solid var(--hairline);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.domain-tile:hover {
+  background: var(--surface-pill-hover);
+  border-left-color: var(--cyan);
+  color: var(--ink-1);
+}
+.domain-tile.active {
+  background: var(--surface-row-active);
+  border-top-color: var(--hairline-strong);
+  border-left-color: var(--cyan);
+  color: var(--ink-1);
+  box-shadow: inset 0 -1.5px 0 var(--cyan);
+}
+.domain-tile.has-warn {
+  border-left-color: var(--crimson);
+}
+.domain-tile.has-warn.active {
+  border-left-color: var(--crimson);
+  box-shadow: inset 0 -1.5px 0 var(--crimson);
+}
+.dt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.dt-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dt-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dt-badge.ok { color: var(--cyan-text); }
+.dt-badge.busy { color: var(--gold-text); }
+.dt-badge.warn { color: var(--crimson-text); }
+
+.dt-bot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.dt-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.dt-pips i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dt-pips i.ok { background: var(--cyan); opacity: 0.82; }
+.dt-pips i.busy { background: var(--gold); }
+.dt-pips i.warn { background: var(--crimson); box-shadow: 0 0 5px var(--crimson); }
+.dt-calls {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* Scrollable Skill Directory List */

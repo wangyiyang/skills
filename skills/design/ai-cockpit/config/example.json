@@ -1,0 +1,939 @@
+{
+  "brand": { "company": "示例集团", "title": "示例集团 AI 工作台驾驶舱", "topic": "HUB" },
+  "demo": { "badge": "演示数据", "time": "2026-12-28T09:58:00" },
+  "location": { "name": "北京", "latitude": 39.9042, "longitude": 116.4074, "utcOffset": 8 },
+  "staff": { "total": 52, "online": 45, "tasks": 17860 },
+  "bots": [{ "name": "项目机器人", "total": 72, "online": 63, "runs": 38420 }, { "name": "通用机器人", "total": 40, "online": 37, "runs": 15360 }],
+  "groups": [
+    {
+      "name": "财务与规划", "short": "财务规划",
+      "skills": [
+        { "id": "S01", "name": "月结关账进度推演", "short": "关账推演", "owner": "财务共享中心", "status": "ok", "calls": 3260, "qps": 4.5, "rate": 99.6, "ms": 1120, "summary": "预计比计划提前 3 小时完成", "sources": [46, 38, 16] },
+        { "id": "S02", "name": "费用凭证智能抽检", "short": "凭证抽检", "owner": "财务共享中心", "status": "busy", "calls": 4580, "qps": 7.1, "rate": 99.1, "ms": 1740, "summary": "月末凭证集中提交，正在排队处理", "sources": [38, 52, 10] },
+        { "id": "S03", "name": "年度预算编制助手", "short": "预算编制", "owner": "财务共享中心", "status": "ok", "calls": 2410, "qps": 3.2, "rate": 99.5, "ms": 1380, "summary": "已汇总 18 个单位的预算草案", "sources": [52, 24, 24] },
+        { "id": "S04", "name": "合同付款条件核对", "short": "付款核对", "owner": "财务共享中心", "status": "ok", "calls": 2870, "qps": 3.9, "rate": 99.7, "ms": 960, "summary": "合同、验收与发票三单一致", "sources": [35, 55, 10] },
+        { "id": "S05", "name": "税务申报风险提示", "short": "税务提示", "owner": "法务合规部", "status": "ok", "calls": 1690, "qps": 2.1, "rate": 99.8, "ms": 1240, "summary": "本期申报资料齐全，未见缺项", "sources": [48, 34, 18] },
+        { "id": "S06", "name": "经营简报自动撰写", "short": "经营简报", "owner": "经营分析部", "status": "ok", "calls": 2040, "qps": 2.6, "rate": 99.6, "ms": 1310, "summary": "每日八点前生成并推送", "sources": [61, 23, 16] }
+      ]
+    },
+    {
+      "name": "采购与供应", "short": "采购供应",
+      "skills": [
+        { "id": "S07", "name": "供应商画像与评估", "short": "供应商评估", "owner": "采购管理部", "status": "ok", "calls": 2760, "qps": 3.6, "rate": 99.4, "ms": 1180, "summary": "已更新 320 家供应商的评分", "sources": [44, 40, 16] },
+        { "id": "S08", "name": "采购需求合并建议", "short": "需求合并", "owner": "采购管理部", "status": "ok", "calls": 2330, "qps": 3, "rate": 99.5, "ms": 1050, "summary": "识别出 46 条可合并的需求", "sources": [47, 37, 16] },
+        { "id": "S09", "name": "询价结果对比分析", "short": "比价分析", "owner": "采购管理部", "status": "ok", "calls": 3120, "qps": 4.2, "rate": 99.6, "ms": 890, "summary": "报价口径统一，可直接比较", "sources": [50, 33, 17] },
+        { "id": "S10", "name": "库存周转预警", "short": "库存预警", "owner": "物流配送中心", "status": "ok", "calls": 3540, "qps": 4.9, "rate": 99.3, "ms": 980, "summary": "12 种物料周转偏慢，已提示", "sources": [29, 61, 10] },
+        { "id": "S11", "name": "到货异常识别", "short": "到货异常", "owner": "物流配送中心", "status": "warn", "calls": 1820, "qps": 2.7, "rate": 96.2, "ms": 2760, "summary": "告警：到货单图片识别响应变慢", "sources": [31, 55, 14] },
+        { "id": "S12", "name": "招标文件完整性检查", "short": "招标检查", "owner": "采购管理部", "status": "ok", "calls": 1480, "qps": 1.8, "rate": 99.7, "ms": 1420, "summary": "关键条款与附件齐全", "sources": [49, 29, 22] }
+      ]
+    },
+    {
+      "name": "销售与客户", "short": "销售客户",
+      "skills": [
+        { "id": "S13", "name": "销量滚动预测", "short": "销量预测", "owner": "华东销售公司", "status": "ok", "calls": 3380, "qps": 4.6, "rate": 99.2, "ms": 1360, "summary": "未来四周的预测已更新", "sources": [54, 30, 16] },
+        { "id": "S14", "name": "客户信用评估", "short": "信用评估", "owner": "财务共享中心", "status": "ok", "calls": 2590, "qps": 3.4, "rate": 99.5, "ms": 1090, "summary": "已复核 186 家客户的额度", "sources": [43, 41, 16] },
+        { "id": "S15", "name": "订单交期答复", "short": "交期答复", "owner": "客户服务中心", "status": "ok", "calls": 4010, "qps": 5.5, "rate": 99.4, "ms": 760, "summary": "结合库存与排产给出日期", "sources": [57, 31, 12] },
+        { "id": "S16", "name": "价格异动分析", "short": "价格分析", "owner": "经营分析部", "status": "ok", "calls": 1930, "qps": 2.4, "rate": 99.6, "ms": 1270, "summary": "三类产品价差超过设定范围", "sources": [58, 25, 17] },
+        { "id": "S17", "name": "客户服务知识问答", "short": "服务问答", "owner": "客户服务中心", "status": "busy", "calls": 6280, "qps": 10.8, "rate": 99, "ms": 690, "summary": "咨询高峰，人工升级通道畅通", "sources": [63, 23, 14] },
+        { "id": "S18", "name": "退换货原因归类", "short": "退货归因", "owner": "客户服务中心", "status": "ok", "calls": 1570, "qps": 1.9, "rate": 99.7, "ms": 1010, "summary": "本周主要原因为外包装破损", "sources": [45, 39, 16] }
+      ]
+    },
+    {
+      "name": "生产与设备", "short": "生产设备",
+      "skills": [
+        { "id": "S19", "name": "排产冲突检查", "short": "排产检查", "owner": "第一制造基地", "status": "ok", "calls": 2980, "qps": 3.8, "rate": 99.3, "ms": 1450, "summary": "发现两处设备占用冲突", "sources": [36, 50, 14] },
+        { "id": "S20", "name": "工艺参数推荐", "short": "工艺推荐", "owner": "研发设计院", "status": "ok", "calls": 1860, "qps": 2.3, "rate": 99.4, "ms": 1620, "summary": "依据近三年的合格批次给出", "sources": [42, 33, 25] },
+        { "id": "S21", "name": "设备故障诊断", "short": "故障诊断", "owner": "设备管理部", "status": "ok", "calls": 2640, "qps": 3.5, "rate": 99.1, "ms": 1340, "summary": "已匹配五类相似故障案例", "sources": [39, 45, 16] },
+        { "id": "S22", "name": "质量缺陷归类", "short": "缺陷归类", "owner": "质量检测中心", "status": "busy", "calls": 4720, "qps": 7.6, "rate": 98.9, "ms": 1830, "summary": "夜班图片集中上传，正在处理", "sources": [33, 58, 9] },
+        { "id": "S23", "name": "能耗异常定位", "short": "能耗定位", "owner": "设备管理部", "status": "ok", "calls": 1740, "qps": 2.2, "rate": 99.6, "ms": 1160, "summary": "空压站夜间能耗偏高", "sources": [37, 51, 12] },
+        { "id": "S24", "name": "备件需求测算", "short": "备件测算", "owner": "设备管理部", "status": "ok", "calls": 1390, "qps": 1.7, "rate": 99.5, "ms": 1230, "summary": "下季度备件清单已生成", "sources": [46, 36, 18] }
+      ]
+    },
+    {
+      "name": "项目与实施", "short": "项目实施",
+      "skills": [
+        { "id": "S25", "name": "业务蓝图差异分析", "short": "蓝图分析", "owner": "项目管理部", "status": "ok", "calls": 2280, "qps": 2.9, "rate": 99.3, "ms": 1560, "summary": "标出 18 项需要确认的差异", "sources": [53, 27, 20] },
+        { "id": "S26", "name": "多项目排期编排", "short": "排期编排", "owner": "项目管理部", "status": "busy", "calls": 4430, "qps": 6.9, "rate": 99.2, "ms": 1790, "summary": "多个项目同时排期，正在排队", "sources": [56, 32, 12] },
+        { "id": "S27", "name": "测试用例生成", "short": "测试用例", "owner": "信息技术中心", "status": "ok", "calls": 3290, "qps": 4.4, "rate": 99.6, "ms": 1170, "summary": "四条业务主线均已覆盖", "sources": [41, 47, 12] },
+        { "id": "S28", "name": "操作手册编写", "short": "手册编写", "owner": "信息技术中心", "status": "ok", "calls": 2710, "qps": 3.5, "rate": 99.7, "ms": 1080, "summary": "截图与步骤说明一一对应", "sources": [47, 33, 20] },
+        { "id": "S29", "name": "会议纪要与待办整理", "short": "会议纪要", "owner": "项目管理部", "status": "ok", "calls": 3650, "qps": 5, "rate": 99.5, "ms": 840, "summary": "待办已分配到责任人", "sources": [60, 22, 18] },
+        { "id": "S30", "name": "新系统上线推演", "short": "上线推演", "owner": "信息技术中心", "status": "ok", "calls": 1350, "qps": 1.6, "rate": 99.8, "ms": 1030, "summary": "停机窗口内可完成全部步骤", "sources": [51, 29, 20] }
+      ]
+    },
+    {
+      "name": "数据与运维", "short": "数据运维",
+      "skills": [
+        { "id": "S31", "name": "主数据去重与清洗", "short": "数据清洗", "owner": "数据管理中心", "status": "ok", "calls": 3870, "qps": 5.3, "rate": 99.2, "ms": 1480, "summary": "客户与物料重复率降到 1.2%", "sources": [34, 57, 9] },
+        { "id": "S32", "name": "岗位权限冲突检查", "short": "权限检查", "owner": "信息技术中心", "status": "warn", "calls": 1280, "qps": 1.8, "rate": 95.9, "ms": 3080, "summary": "告警：两组岗位权限存在冲突", "sources": [32, 54, 14] },
+        { "id": "S33", "name": "系统接口异常定位", "short": "接口定位", "owner": "信息技术中心", "status": "ok", "calls": 2820, "qps": 3.8, "rate": 99.3, "ms": 1190, "summary": "平均延迟 42 毫秒，链路正常", "sources": [40, 50, 10] },
+        { "id": "S34", "name": "程序代码规范检查", "short": "代码检查", "owner": "信息技术中心", "status": "ok", "calls": 2460, "qps": 3.1, "rate": 99.4, "ms": 1290, "summary": "本周提交的规范通过率 98.7%", "sources": [48, 40, 12] },
+        { "id": "S35", "name": "运维工单归因分析", "short": "工单归因", "owner": "信息技术中心", "status": "ok", "calls": 3070, "qps": 4.1, "rate": 99.6, "ms": 910, "summary": "重复工单已合并，根因已归类", "sources": [43, 46, 11] },
+        { "id": "S36", "name": "备份与容灾巡检", "short": "备份巡检", "owner": "数据管理中心", "status": "ok", "calls": 1220, "qps": 1.5, "rate": 99.9, "ms": 610, "summary": "昨夜备份全部成功，可恢复", "sources": [27, 65, 8] }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "财务共享中心", "short": "财务共享", "category": "职能管理", "gb": 68.2, "items": 18.9, "docs": 4610, "todayGb": 0.73, "todayItems": 1880,
+      "mix": { "domain": [58, 10, 8, 4, 12, 8], "usage": [34, 28, 10, 12, 16], "format": [38, 24, 31, 6, 1] },
+      "samples": [{ "title": "费用报销管理办法", "tier": "集团级", "format": "PDF", "size": "2.4 MB", "cites": 1286 }, { "title": "月结关账操作手册", "tier": "公司级", "format": "Word", "size": "8.7 MB", "cites": 942 }, { "title": "会计科目与核算口径说明", "tier": "集团级", "format": "Excel", "size": "1.9 MB", "cites": 815 }]
+    },
+    {
+      "name": "信息技术中心", "short": "信息技术", "category": "专业支持", "gb": 54.6, "items": 15.1, "docs": 3720, "todayGb": 0.53, "todayItems": 1400,
+      "mix": { "domain": [8, 8, 6, 10, 24, 44], "usage": [18, 30, 18, 22, 12], "format": [30, 34, 18, 14, 4] },
+      "samples": [{ "title": "系统上线切换方案", "tier": "集团级", "format": "Word", "size": "6.2 MB", "cites": 873 }, { "title": "接口异常处理手册", "tier": "公司级", "format": "PDF", "size": "3.5 MB", "cites": 764 }, { "title": "岗位权限配置规范", "tier": "集团级", "format": "Excel", "size": "2.1 MB", "cites": 691 }]
+    },
+    {
+      "name": "第一制造基地", "short": "第一制造", "category": "生产制造", "gb": 47.3, "items": 13, "docs": 3180, "todayGb": 0.45, "todayItems": 1160,
+      "mix": { "domain": [6, 18, 4, 56, 8, 8], "usage": [16, 34, 12, 30, 8], "format": [28, 20, 20, 6, 26] },
+      "samples": [{ "title": "生产排程作业指导书", "tier": "公司级", "format": "PDF", "size": "5.6 MB", "cites": 702 }, { "title": "设备点检标准", "tier": "公司级", "format": "Excel", "size": "1.4 MB", "cites": 655 }, { "title": "典型质量问题案例集", "tier": "部门级", "format": "PPT", "size": "18.3 MB", "cites": 518 }]
+    },
+    {
+      "name": "数据管理中心", "short": "数据管理", "category": "专业支持", "gb": 42.5, "items": 11.8, "docs": 2860, "todayGb": 0.48, "todayItems": 1260,
+      "mix": { "domain": [14, 20, 16, 14, 8, 28], "usage": [22, 18, 8, 14, 38], "format": [24, 22, 42, 10, 2] },
+      "samples": [{ "title": "主数据编码标准", "tier": "集团级", "format": "Excel", "size": "4.8 MB", "cites": 1034 }, { "title": "数据质量检查手册", "tier": "公司级", "format": "Word", "size": "3.2 MB", "cites": 688 }, { "title": "客户与物料清洗案例", "tier": "部门级", "format": "PPT", "size": "11.6 MB", "cites": 432 }]
+    },
+    {
+      "name": "研发设计院", "short": "研发设计", "category": "专业支持", "gb": 38.4, "items": 10.2, "docs": 2430, "todayGb": 0.33, "todayItems": 860,
+      "mix": { "domain": [4, 8, 6, 46, 30, 6], "usage": [14, 16, 38, 20, 12], "format": [26, 18, 12, 10, 34] },
+      "samples": [{ "title": "产品设计评审流程", "tier": "公司级", "format": "Word", "size": "2.7 MB", "cites": 586 }, { "title": "新产品试制方案", "tier": "部门级", "format": "PPT", "size": "24.1 MB", "cites": 447 }, { "title": "关键工艺参数数据集", "tier": "公司级", "format": "Excel", "size": "7.9 MB", "cites": 423 }]
+    },
+    {
+      "name": "华东销售公司", "short": "华东销售", "category": "市场销售", "gb": 34.7, "items": 9.4, "docs": 2290, "todayGb": 0.3, "todayItems": 780,
+      "mix": { "domain": [10, 16, 58, 4, 8, 4], "usage": [20, 22, 18, 28, 12], "format": [32, 24, 28, 15, 1] },
+      "samples": [{ "title": "客户分级与授信办法", "tier": "集团级", "format": "PDF", "size": "1.8 MB", "cites": 624 }, { "title": "区域销售计划模板", "tier": "公司级", "format": "Excel", "size": "1.2 MB", "cites": 571 }, { "title": "重点客户服务案例", "tier": "部门级", "format": "PPT", "size": "15.4 MB", "cites": 396 }]
+    },
+    {
+      "name": "第二制造基地", "short": "第二制造", "category": "生产制造", "gb": 31.6, "items": 8.6, "docs": 2080, "todayGb": 0.27, "todayItems": 690,
+      "mix": { "domain": [6, 18, 4, 58, 6, 8], "usage": [16, 36, 10, 30, 8], "format": [28, 20, 20, 6, 26] },
+      "samples": [{ "title": "装配工序操作手册", "tier": "公司级", "format": "PDF", "size": "9.3 MB", "cites": 538 }, { "title": "安全生产检查清单", "tier": "集团级", "format": "Excel", "size": "0.9 MB", "cites": 507 }, { "title": "停机原因分析案例", "tier": "部门级", "format": "PPT", "size": "12.7 MB", "cites": 341 }]
+    },
+    {
+      "name": "采购管理部", "short": "采购管理", "category": "职能管理", "gb": 28.4, "items": 7.7, "docs": 1930, "todayGb": 0.23, "todayItems": 610,
+      "mix": { "domain": [16, 60, 4, 8, 8, 4], "usage": [38, 20, 14, 18, 10], "format": [40, 28, 24, 7, 1] },
+      "samples": [{ "title": "采购管理制度", "tier": "集团级", "format": "PDF", "size": "2.2 MB", "cites": 667 }, { "title": "招标文件标准模板", "tier": "集团级", "format": "Word", "size": "1.6 MB", "cites": 602 }, { "title": "供应商评估指标说明", "tier": "公司级", "format": "Excel", "size": "1.1 MB", "cites": 418 }]
+    },
+    {
+      "name": "客户服务中心", "short": "客户服务", "category": "市场销售", "gb": 25.1, "items": 6.8, "docs": 1720, "todayGb": 0.22, "todayItems": 560,
+      "mix": { "domain": [8, 14, 60, 4, 6, 8], "usage": [16, 28, 8, 40, 8], "format": [28, 32, 22, 16, 2] },
+      "samples": [{ "title": "常见问题解答汇编", "tier": "公司级", "format": "Word", "size": "4.4 MB", "cites": 918 }, { "title": "投诉处理流程", "tier": "集团级", "format": "PDF", "size": "1.3 MB", "cites": 533 }, { "title": "退换货典型案例", "tier": "部门级", "format": "PPT", "size": "8.8 MB", "cites": 367 }]
+    },
+    {
+      "name": "华南销售公司", "short": "华南销售", "category": "市场销售", "gb": 21.8, "items": 5.9, "docs": 1480, "todayGb": 0.18, "todayItems": 470,
+      "mix": { "domain": [10, 16, 58, 4, 8, 4], "usage": [20, 22, 18, 28, 12], "format": [32, 24, 28, 15, 1] },
+      "samples": [{ "title": "经销商管理办法", "tier": "公司级", "format": "PDF", "size": "1.7 MB", "cites": 412 }, { "title": "销售合同评审要点", "tier": "公司级", "format": "Word", "size": "1.1 MB", "cites": 389 }, { "title": "渠道活动复盘案例", "tier": "部门级", "format": "PPT", "size": "13.9 MB", "cites": 254 }]
+    },
+    {
+      "name": "物流配送中心", "short": "物流配送", "category": "专业支持", "gb": 18.9, "items": 5.1, "docs": 1270, "todayGb": 0.15, "todayItems": 390,
+      "mix": { "domain": [8, 62, 12, 6, 4, 8], "usage": [22, 34, 10, 24, 10], "format": [30, 22, 34, 10, 4] },
+      "samples": [{ "title": "仓储作业指导书", "tier": "公司级", "format": "PDF", "size": "6.1 MB", "cites": 376 }, { "title": "运输异常处理流程", "tier": "公司级", "format": "Word", "size": "1.5 MB", "cites": 348 }, { "title": "库位编码对照表", "tier": "部门级", "format": "Excel", "size": "2.6 MB", "cites": 271 }]
+    },
+    {
+      "name": "第三制造基地", "short": "第三制造", "category": "生产制造", "gb": 16.3, "items": 4.4, "docs": 1090, "todayGb": 0.13, "todayItems": 330,
+      "mix": { "domain": [6, 18, 4, 58, 6, 8], "usage": [16, 36, 10, 30, 8], "format": [28, 20, 20, 6, 26] },
+      "samples": [{ "title": "检验作业指导书", "tier": "公司级", "format": "PDF", "size": "4.9 MB", "cites": 329 }, { "title": "换型操作手册", "tier": "公司级", "format": "Word", "size": "3.8 MB", "cites": 302 }, { "title": "能耗对比分析案例", "tier": "部门级", "format": "PPT", "size": "9.5 MB", "cites": 217 }]
+    },
+    {
+      "name": "项目管理部", "short": "项目管理", "category": "职能管理", "gb": 14.7, "items": 3.9, "docs": 1010, "todayGb": 0.12, "todayItems": 300,
+      "mix": { "domain": [10, 10, 8, 10, 54, 8], "usage": [20, 14, 46, 14, 6], "format": [26, 28, 16, 29, 1] },
+      "samples": [{ "title": "项目章程编写规范", "tier": "集团级", "format": "Word", "size": "1.4 MB", "cites": 455 }, { "title": "项目总体计划模板", "tier": "集团级", "format": "Excel", "size": "0.8 MB", "cites": 421 }, { "title": "项目复盘报告汇编", "tier": "公司级", "format": "PPT", "size": "21.7 MB", "cites": 286 }]
+    },
+    {
+      "name": "国际业务公司", "short": "国际业务", "category": "市场销售", "gb": 12.6, "items": 3.4, "docs": 850, "todayGb": 0.1, "todayItems": 250,
+      "mix": { "domain": [18, 20, 42, 6, 10, 4], "usage": [26, 20, 18, 24, 12], "format": [36, 28, 22, 13, 1] },
+      "samples": [{ "title": "出口业务操作指引", "tier": "公司级", "format": "PDF", "size": "2.9 MB", "cites": 298 }, { "title": "外币结算口径说明", "tier": "公司级", "format": "Word", "size": "1.0 MB", "cites": 263 }, { "title": "海外客户沟通案例", "tier": "部门级", "format": "PPT", "size": "10.2 MB", "cites": 184 }]
+    },
+    {
+      "name": "质量检测中心", "short": "质量检测", "category": "专业支持", "gb": 11.4, "items": 3, "docs": 760, "todayGb": 0.09, "todayItems": 220,
+      "mix": { "domain": [4, 14, 8, 60, 6, 8], "usage": [26, 30, 6, 28, 10], "format": [30, 20, 26, 8, 16] },
+      "samples": [{ "title": "质量检验标准", "tier": "集团级", "format": "PDF", "size": "7.4 MB", "cites": 437 }, { "title": "检测设备使用手册", "tier": "公司级", "format": "Word", "size": "5.3 MB", "cites": 312 }, { "title": "缺陷图片标注说明", "tier": "部门级", "format": "PPT", "size": "16.8 MB", "cites": 226 }]
+    },
+    {
+      "name": "设备管理部", "short": "设备管理", "category": "生产制造", "gb": 9.8, "items": 2.6, "docs": 640, "todayGb": 0.07, "todayItems": 190,
+      "mix": { "domain": [6, 16, 2, 54, 8, 14], "usage": [18, 36, 8, 28, 10], "format": [28, 20, 20, 6, 26] },
+      "samples": [{ "title": "设备维护保养规程", "tier": "公司级", "format": "PDF", "size": "3.7 MB", "cites": 351 }, { "title": "备件编码与库存标准", "tier": "公司级", "format": "Excel", "size": "1.3 MB", "cites": 274 }, { "title": "故障处理案例集", "tier": "部门级", "format": "PPT", "size": "14.5 MB", "cites": 239 }]
+    },
+    {
+      "name": "法务合规部", "short": "法务合规", "category": "职能管理", "gb": 7.6, "items": 2.1, "docs": 520, "todayGb": 0.06, "todayItems": 140,
+      "mix": { "domain": [34, 16, 12, 4, 24, 10], "usage": [52, 10, 14, 20, 4], "format": [46, 36, 8, 9, 1] },
+      "samples": [{ "title": "合同审查要点", "tier": "集团级", "format": "Word", "size": "1.2 MB", "cites": 483 }, { "title": "合规风险提示汇编", "tier": "集团级", "format": "PDF", "size": "2.0 MB", "cites": 316 }, { "title": "标准合同范本", "tier": "集团级", "format": "Word", "size": "1.8 MB", "cites": 298 }]
+    },
+    {
+      "name": "经营分析部", "short": "经营分析", "category": "职能管理", "gb": 6.1, "items": 1.7, "docs": 410, "todayGb": 0.05, "todayItems": 120,
+      "mix": { "domain": [38, 12, 24, 12, 8, 6], "usage": [16, 14, 26, 16, 28], "format": [18, 16, 38, 27, 1] },
+      "samples": [{ "title": "经营指标口径说明", "tier": "集团级", "format": "Excel", "size": "1.5 MB", "cites": 392 }, { "title": "月度经营分析模板", "tier": "公司级", "format": "PPT", "size": "6.6 MB", "cites": 341 }, { "title": "价格异动分析案例", "tier": "部门级", "format": "PPT", "size": "7.2 MB", "cites": 175 }]
+    },
+    {
+      "name": "人力资源部", "short": "人力资源", "category": "职能管理", "gb": 4.5, "items": 1.2, "docs": 330, "todayGb": 0.03, "todayItems": 80,
+      "mix": { "domain": [20, 8, 10, 14, 26, 22], "usage": [44, 18, 14, 16, 8], "format": [36, 36, 16, 11, 1] },
+      "samples": [{ "title": "岗位说明书汇编", "tier": "集团级", "format": "Word", "size": "3.1 MB", "cites": 287 }, { "title": "培训组织操作手册", "tier": "公司级", "format": "PDF", "size": "2.3 MB", "cites": 206 }, { "title": "人员编码标准", "tier": "集团级", "format": "Excel", "size": "0.7 MB", "cites": 164 }]
+    },
+    {
+      "name": "电商事业部", "short": "电商业务", "category": "市场销售", "gb": 3.2, "items": 0.9, "docs": 240, "todayGb": 0.02, "todayItems": 60,
+      "mix": { "domain": [8, 18, 60, 2, 6, 6], "usage": [14, 24, 20, 34, 8], "format": [22, 24, 30, 23, 1] },
+      "samples": [{ "title": "线上订单处理手册", "tier": "部门级", "format": "Word", "size": "1.9 MB", "cites": 193 }, { "title": "促销活动复盘案例", "tier": "部门级", "format": "PPT", "size": "9.1 MB", "cites": 142 }, { "title": "商品信息维护标准", "tier": "公司级", "format": "Excel", "size": "0.6 MB", "cites": 118 }]
+    }
+  ],
+  "dimensions": {
+    "domain": { "labels": ["财务", "供应链", "销售", "生产", "项目", "运维"], "share": [16.4, 18.3, 17.1, 21.9, 13.3, 13] },
+    "usage": { "labels": ["制度流程", "操作手册", "项目方案", "问题案例", "数据标准"], "share": [22.4, 25.9, 15.6, 22.7, 13.4] },
+    "format": { "labels": ["PDF", "Word", "Excel", "PPT", "图纸"], "share": [30.7, 24.5, 24.5, 10.6, 9.7] }
+  },
+  "trend": {
+    "days": [
+      { "label": "12-14", "gb": 2.61, "items": 124 },
+      { "label": "12-15", "gb": 3.34, "items": 124.9 },
+      { "label": "12-16", "gb": 3.68, "items": 125.9 },
+      { "label": "12-17", "gb": 3.17, "items": 126.8 },
+      { "label": "12-18", "gb": 1.46, "items": 127.2 },
+      { "label": "12-19", "gb": 1.23, "items": 127.5 },
+      { "label": "12-20", "gb": 3.52, "items": 128.5 },
+      { "label": "12-21", "gb": 3.75, "items": 129.5 },
+      { "label": "12-22", "gb": 3.54, "items": 130.5 },
+      { "label": "12-23", "gb": 3.92, "items": 131.6 },
+      { "label": "12-24", "gb": 3.65, "items": 132.5 },
+      { "label": "12-25", "gb": 1.7, "items": 133 },
+      { "label": "12-26", "gb": 1.49, "items": 133.4 },
+      { "label": "12-27", "gb": 3.83, "items": 134.5 },
+      { "label": "12-28", "gb": 4.54, "items": 135.7 }
+    ],
+    "months": [{ "label": "7月", "gb": 38.6, "items": 66.1 }, { "label": "8月", "gb": 45.2, "items": 78.4 }, { "label": "9月", "gb": 52.7, "items": 92.8 }, { "label": "10月", "gb": 40.9, "items": 104 }, { "label": "11月", "gb": 57.4, "items": 119.6 }, { "label": "12月", "gb": 59, "items": 135.7 }]
+  },
+  "activity": [
+    { "actor": "数字员工 07 · 财务", "skill": "S02", "seconds": 1.74, "status": "busy" },
+    { "actor": "项目机器人 42 · 质检", "skill": "S22", "seconds": 1.83, "status": "busy" },
+    { "actor": "数字员工 21 · 客服", "skill": "S17", "seconds": 0.69, "status": "ok" },
+    { "actor": "项目机器人 18 · 物流", "skill": "S11", "seconds": 2.76, "status": "warn" },
+    { "actor": "数字员工 14 · 采购", "skill": "S09", "seconds": 0.89, "status": "ok" },
+    { "actor": "数字员工 33 · 项目", "skill": "S26", "seconds": 1.79, "status": "busy" },
+    { "actor": "项目机器人 65 · 数据", "skill": "S31", "seconds": 1.48, "status": "ok" },
+    { "actor": "项目机器人 27 · 权限", "skill": "S32", "seconds": 3.08, "status": "warn" },
+    { "actor": "数字员工 09 · 销售", "skill": "S13", "seconds": 1.36, "status": "ok" },
+    { "actor": "数字员工 40 · 生产", "skill": "S19", "seconds": 1.45, "status": "ok" },
+    { "actor": "项目机器人 51 · 运维", "skill": "S33", "seconds": 1.19, "status": "ok" },
+    { "actor": "数字员工 02 · 经营", "skill": "S06", "seconds": 1.31, "status": "ok" }
+  ],
+  "cases": [
+    { "skill": "S16", "title": "价格异动分析", "result": "三类产品的价差超过设定范围", "question": "价差集中在哪些区域和客户？", "advice": "先统一比较期间和含税口径，再逐单核对合同价与执行价，确认是否需要调整价格政策。", "note": "演示数据只给出数量，未列出具体产品。" },
+    { "skill": "S31", "title": "主数据清洗", "result": "客户与物料重复率降到 1.2%", "question": "剩余重复记录会影响哪些报表？", "advice": "请数据管理中心复核合并清单，确认上下游系统使用同一套编码后再停用旧编码。" },
+    { "skill": "S01", "title": "月结关账推演", "result": "预计比计划提前 3 小时完成", "question": "还有哪些步骤可能拖慢关账？", "advice": "优先检查尚未提交的凭证和暂估单据，由财务共享中心逐项催办。" },
+    { "skill": "S25", "title": "业务蓝图分析", "result": "标出 18 项需要确认的差异", "question": "哪些本地做法需要保留？", "advice": "按合规要求、业务影响和实施成本逐项评估，再决定沿用标准流程还是保留本地做法。" }
+  ],
+  "floors": {
+    "staff": [
+      {
+        "name": "统筹调度室", "short": "统筹调度",
+        "members": [
+          {
+            "tag": "总控", "name": "总控调度员", "status": "working", "task": "统筹 36 项技能的运行顺序", "metric": "1.1 秒",
+            "stats": { "steps": 90, "done": 17, "hours": 5.2, "load": 42 },
+            "history": [{ "time": "09:49", "text": "统筹 36 项技能的运行顺序", "status": "working" }, { "time": "09:42", "text": "核对输入资料", "status": "done" }, { "time": "09:34", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "计划", "name": "项目计划顾问", "status": "working", "task": "更新本周里程碑和依赖关系", "metric": "1.4 秒",
+            "stats": { "steps": 37, "done": 6, "hours": 4.3, "load": 50 },
+            "history": [{ "time": "09:49", "text": "更新本周里程碑和依赖关系", "status": "working" }, { "time": "09:41", "text": "读取待处理清单", "status": "done" }, { "time": "09:37", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "纪要", "name": "会议纪要专员", "status": "done", "task": "已整理今日 6 场会议纪要", "metric": "6 场",
+            "stats": { "steps": 59, "done": 17, "hours": 2.7, "load": 9 },
+            "history": [{ "time": "09:50", "text": "已整理今日 6 场会议纪要", "status": "done" }, { "time": "09:44", "text": "保存运行记录", "status": "done" }, { "time": "09:36", "text": "核对输入资料", "status": "done" }]
+          },
+          {
+            "tag": "合规", "name": "流程合规专员", "status": "working", "task": "核对流程文件的版本与签发", "metric": "0.9 秒",
+            "stats": { "steps": 30, "done": 7, "hours": 3.8, "load": 33 },
+            "history": [{ "time": "09:53", "text": "核对流程文件的版本与签发", "status": "working" }, { "time": "09:45", "text": "核对输入资料", "status": "done" }, { "time": "09:34", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "汇报", "name": "汇报材料编辑", "status": "waiting", "task": "等待各单位提交本周进展", "metric": "第 2 位",
+            "stats": { "steps": 35, "done": 7, "hours": 2.6, "load": 18 },
+            "history": [{ "time": "09:51", "text": "等待各单位提交本周进展", "status": "waiting" }, { "time": "09:43", "text": "提交排队申请", "status": "done" }, { "time": "09:38", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "协同", "name": "跨部门协同秘书", "status": "idle", "task": "待命，收到指令后启动",
+            "stats": { "steps": 6, "done": 4, "hours": 1.2, "load": 4 },
+            "history": [{ "time": "09:52", "text": "待命，收到指令后启动", "status": "idle" }, { "time": "09:47", "text": "释放占用资源", "status": "done" }, { "time": "09:28", "text": "写回上一批结果", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "财务与规划部", "short": "财务规划",
+        "members": [
+          {
+            "tag": "科目", "name": "科目核对专员", "status": "working", "task": "核对总账科目与业务记录", "metric": "0.8 秒",
+            "stats": { "steps": 53, "done": 13, "hours": 5.1, "load": 48 },
+            "history": [{ "time": "09:50", "text": "核对总账科目与业务记录", "status": "working" }, { "time": "09:41", "text": "读取待处理清单", "status": "done" }, { "time": "09:38", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "月结", "name": "月结进度专员", "status": "working", "task": "推演本月关账剩余步骤", "metric": "1.1 秒",
+            "stats": { "steps": 77, "done": 7, "hours": 4.1, "load": 24 },
+            "history": [{ "time": "09:53", "text": "推演本月关账剩余步骤", "status": "working" }, { "time": "09:47", "text": "调用对应技能处理", "status": "done" }, { "time": "09:36", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "凭证", "name": "凭证抽检专员", "status": "working", "task": "抽检报销凭证的附件与金额", "metric": "0.7 秒",
+            "stats": { "steps": 44, "done": 16, "hours": 4.4, "load": 55 },
+            "history": [{ "time": "09:51", "text": "抽检报销凭证的附件与金额", "status": "working" }, { "time": "09:42", "text": "调用对应技能处理", "status": "done" }, { "time": "09:26", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "预算", "name": "预算编制助手", "status": "done", "task": "已汇总 18 个单位的预算草案", "metric": "18 份",
+            "stats": { "steps": 85, "done": 9, "hours": 3.2, "load": 14 },
+            "history": [{ "time": "09:53", "text": "已汇总 18 个单位的预算草案", "status": "done" }, { "time": "09:45", "text": "写回处理结果", "status": "done" }, { "time": "09:31", "text": "核对输入资料", "status": "done" }]
+          },
+          {
+            "tag": "成本", "name": "成本归集顾问", "status": "waiting", "task": "等待生产工单完工数据", "metric": "第 1 位",
+            "stats": { "steps": 92, "done": 11, "hours": 6.2, "load": 19 },
+            "history": [{ "time": "09:54", "text": "等待生产工单完工数据", "status": "waiting" }, { "time": "09:46", "text": "检查前置条件", "status": "done" }, { "time": "09:35", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "税务", "name": "税务资料专员", "status": "idle", "task": "待命，日终自动启动",
+            "stats": { "steps": 10, "done": 4, "hours": 0.8, "load": 3 },
+            "history": [{ "time": "09:53", "text": "待命，日终自动启动", "status": "idle" }, { "time": "09:48", "text": "释放占用资源", "status": "done" }, { "time": "09:28", "text": "完成上一批任务", "status": "done" }]
+          },
+          {
+            "tag": "资金", "name": "资金对账专员", "status": "working", "task": "核对银行流水与收付款单", "metric": "1.0 秒",
+            "stats": { "steps": 71, "done": 7, "hours": 3.1, "load": 45 },
+            "history": [{ "time": "09:53", "text": "核对银行流水与收付款单", "status": "working" }, { "time": "09:49", "text": "核对输入资料", "status": "done" }, { "time": "09:29", "text": "记录处理结果", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "销售与客户部", "short": "销售客户",
+        "members": [
+          {
+            "tag": "预测", "name": "销量预测专员", "status": "working", "task": "更新未来四周的销量预测", "metric": "1.3 秒",
+            "stats": { "steps": 73, "done": 8, "hours": 4.4, "load": 26 },
+            "history": [{ "time": "09:49", "text": "更新未来四周的销量预测", "status": "working" }, { "time": "09:44", "text": "调用对应技能处理", "status": "done" }, { "time": "09:24", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "订单", "name": "订单交期专员", "status": "working", "task": "结合库存与排产答复交期", "metric": "0.8 秒",
+            "stats": { "steps": 53, "done": 6, "hours": 4.8, "load": 48 },
+            "history": [{ "time": "09:51", "text": "结合库存与排产答复交期", "status": "working" }, { "time": "09:44", "text": "核对输入资料", "status": "done" }, { "time": "09:33", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "信用", "name": "客户信用专员", "status": "working", "task": "复核 186 家客户的授信额度", "metric": "1.2 秒",
+            "stats": { "steps": 50, "done": 13, "hours": 4.5, "load": 42 },
+            "history": [{ "time": "09:51", "text": "复核 186 家客户的授信额度", "status": "working" }, { "time": "09:47", "text": "调用对应技能处理", "status": "done" }, { "time": "09:29", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "价格", "name": "价格分析专员", "status": "waiting", "task": "等待各区域上传执行价格", "metric": "第 3 位",
+            "stats": { "steps": 81, "done": 16, "hours": 5.6, "load": 19 },
+            "history": [{ "time": "09:51", "text": "等待各区域上传执行价格", "status": "waiting" }, { "time": "09:48", "text": "核对输入资料", "status": "done" }, { "time": "09:31", "text": "完成上一批任务", "status": "done" }]
+          },
+          {
+            "tag": "渠道", "name": "渠道分析专员", "status": "done", "task": "已完成经销商月度评分", "metric": "42 家",
+            "stats": { "steps": 67, "done": 7, "hours": 4.2, "load": 9 },
+            "history": [{ "time": "09:52", "text": "已完成经销商月度评分", "status": "done" }, { "time": "09:44", "text": "保存运行记录", "status": "done" }, { "time": "09:29", "text": "读取待处理清单", "status": "done" }]
+          },
+          {
+            "tag": "合同", "name": "合同要点专员", "status": "idle", "task": "待命，收到合同后启动",
+            "stats": { "steps": 15, "done": 1, "hours": 1.5, "load": 3 },
+            "history": [{ "time": "09:54", "text": "待命，收到合同后启动", "status": "idle" }, { "time": "09:47", "text": "保存运行记录", "status": "done" }, { "time": "09:37", "text": "写回上一批结果", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "数据管理中心", "short": "数据管理",
+        "members": [
+          {
+            "tag": "清洗", "name": "主数据清洗专员", "status": "working", "task": "合并重复的客户与物料记录", "metric": "1.5 秒",
+            "stats": { "steps": 73, "done": 13, "hours": 4.1, "load": 25 },
+            "history": [{ "time": "09:48", "text": "合并重复的客户与物料记录", "status": "working" }, { "time": "09:45", "text": "读取待处理清单", "status": "done" }, { "time": "09:33", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "标准", "name": "编码标准专员", "status": "working", "task": "检查新增物料的编码规则", "metric": "1.0 秒",
+            "stats": { "steps": 83, "done": 14, "hours": 4.5, "load": 52 },
+            "history": [{ "time": "09:50", "text": "检查新增物料的编码规则", "status": "working" }, { "time": "09:44", "text": "读取待处理清单", "status": "done" }, { "time": "09:27", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "索引", "name": "知识索引专员", "status": "working", "task": "为今日入库文档建立索引", "metric": "0.9 秒",
+            "stats": { "steps": 86, "done": 12, "hours": 3.5, "load": 51 },
+            "history": [{ "time": "09:55", "text": "为今日入库文档建立索引", "status": "working" }, { "time": "09:50", "text": "调用对应技能处理", "status": "done" }, { "time": "09:31", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "核对", "name": "数据核对专员", "status": "done", "task": "两套系统的余额已全部一致", "metric": "8 批",
+            "stats": { "steps": 71, "done": 7, "hours": 5.5, "load": 13 },
+            "history": [{ "time": "09:55", "text": "两套系统的余额已全部一致", "status": "done" }, { "time": "09:51", "text": "写回处理结果", "status": "done" }, { "time": "09:38", "text": "调用对应技能处理", "status": "done" }]
+          },
+          {
+            "tag": "血缘", "name": "数据来源专员", "status": "waiting", "task": "等待表结构变更清单", "metric": "第 2 位",
+            "stats": { "steps": 39, "done": 7, "hours": 2.5, "load": 21 },
+            "history": [{ "time": "09:51", "text": "等待表结构变更清单", "status": "waiting" }, { "time": "09:42", "text": "检查前置条件", "status": "done" }, { "time": "09:32", "text": "完成上一批任务", "status": "done" }]
+          },
+          {
+            "tag": "归档", "name": "历史归档专员", "status": "idle", "task": "待命，夜间窗口启动",
+            "stats": { "steps": 15, "done": 1, "hours": 1.7, "load": 4 },
+            "history": [{ "time": "09:55", "text": "待命，夜间窗口启动", "status": "idle" }, { "time": "09:51", "text": "释放占用资源", "status": "done" }, { "time": "09:34", "text": "写回上一批结果", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "客户服务中心", "short": "客户服务",
+        "members": [
+          {
+            "tag": "客服", "name": "客服值班专员", "status": "working", "task": "答复客户咨询，高峰期并行处理", "metric": "0.7 秒",
+            "stats": { "steps": 56, "done": 14, "hours": 6.4, "load": 42 },
+            "history": [{ "time": "09:52", "text": "答复客户咨询，高峰期并行处理", "status": "working" }, { "time": "09:46", "text": "调用对应技能处理", "status": "done" }, { "time": "09:36", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "投诉", "name": "投诉处理专员", "status": "working", "task": "归类今日投诉并分派责任人", "metric": "1.1 秒",
+            "stats": { "steps": 57, "done": 14, "hours": 4.5, "load": 24 },
+            "history": [{ "time": "09:55", "text": "归类今日投诉并分派责任人", "status": "working" }, { "time": "09:46", "text": "核对输入资料", "status": "done" }, { "time": "09:29", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "回访", "name": "客户回访专员", "status": "waiting", "task": "等待工单关闭后回访", "metric": "第 1 位",
+            "stats": { "steps": 42, "done": 12, "hours": 6.3, "load": 22 },
+            "history": [{ "time": "09:51", "text": "等待工单关闭后回访", "status": "waiting" }, { "time": "09:44", "text": "核对输入资料", "status": "done" }, { "time": "09:27", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "知识", "name": "问答整理专员", "status": "done", "task": "已更新 24 条常见问题", "metric": "24 条",
+            "stats": { "steps": 31, "done": 9, "hours": 4, "load": 8 },
+            "history": [{ "time": "09:55", "text": "已更新 24 条常见问题", "status": "done" }, { "time": "09:50", "text": "保存运行记录", "status": "done" }, { "time": "09:34", "text": "调用对应技能处理", "status": "done" }]
+          },
+          {
+            "tag": "升级", "name": "紧急升级专员", "status": "idle", "task": "待命，出现紧急工单时启动",
+            "stats": { "steps": 4, "done": 3, "hours": 1.6, "load": 2 },
+            "history": [{ "time": "09:49", "text": "待命，出现紧急工单时启动", "status": "idle" }, { "time": "09:43", "text": "释放占用资源", "status": "done" }, { "time": "09:24", "text": "记录处理结果", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "采购与供应部", "short": "采购供应",
+        "members": [
+          {
+            "tag": "需求", "name": "需求合并专员", "status": "working", "task": "合并各单位相同物料的需求", "metric": "1.0 秒",
+            "stats": { "steps": 60, "done": 10, "hours": 4.8, "load": 31 },
+            "history": [{ "time": "09:51", "text": "合并各单位相同物料的需求", "status": "working" }, { "time": "09:42", "text": "核对输入资料", "status": "done" }, { "time": "09:26", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "比价", "name": "询比价专员", "status": "working", "task": "统一报价口径并列出差异", "metric": "0.9 秒",
+            "stats": { "steps": 79, "done": 13, "hours": 5.4, "load": 31 },
+            "history": [{ "time": "09:53", "text": "统一报价口径并列出差异", "status": "working" }, { "time": "09:48", "text": "读取待处理清单", "status": "done" }, { "time": "09:39", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "供方", "name": "供应商评估专员", "status": "working", "task": "更新供应商交付与质量评分", "metric": "1.2 秒",
+            "stats": { "steps": 61, "done": 15, "hours": 2.7, "load": 37 },
+            "history": [{ "time": "09:49", "text": "更新供应商交付与质量评分", "status": "working" }, { "time": "09:45", "text": "核对输入资料", "status": "done" }, { "time": "09:31", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "到货", "name": "到货核对专员", "status": "error", "task": "到货单图片识别响应变慢", "metric": "2.8 秒",
+            "stats": { "steps": 24, "done": 7, "hours": 5.9, "load": 70 },
+            "history": [{ "time": "09:54", "text": "到货单图片识别响应变慢", "status": "error" }, { "time": "09:47", "text": "记录异常信息", "status": "done" }, { "time": "09:35", "text": "读取待处理清单", "status": "done" }]
+          },
+          {
+            "tag": "招标", "name": "招标检查专员", "status": "done", "task": "已检查 5 份招标文件", "metric": "5 份",
+            "stats": { "steps": 52, "done": 15, "hours": 3.1, "load": 12 },
+            "history": [{ "time": "09:50", "text": "已检查 5 份招标文件", "status": "done" }, { "time": "09:43", "text": "写回处理结果", "status": "done" }, { "time": "09:31", "text": "读取待处理清单", "status": "done" }]
+          },
+          {
+            "tag": "库存", "name": "库存预警专员", "status": "waiting", "task": "等待今日出入库数据", "metric": "第 2 位",
+            "stats": { "steps": 39, "done": 8, "hours": 3.7, "load": 14 },
+            "history": [{ "time": "09:52", "text": "等待今日出入库数据", "status": "waiting" }, { "time": "09:44", "text": "检查前置条件", "status": "done" }, { "time": "09:31", "text": "更新处理进度", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "生产与设备部", "short": "生产设备",
+        "members": [
+          {
+            "tag": "排产", "name": "排产检查专员", "status": "working", "task": "检查下周排程的设备冲突", "metric": "1.4 秒",
+            "stats": { "steps": 34, "done": 15, "hours": 2.4, "load": 25 },
+            "history": [{ "time": "09:55", "text": "检查下周排程的设备冲突", "status": "working" }, { "time": "09:49", "text": "核对输入资料", "status": "done" }, { "time": "09:37", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "工艺", "name": "工艺推荐专员", "status": "working", "task": "比对合格批次的工艺参数", "metric": "1.6 秒",
+            "stats": { "steps": 63, "done": 9, "hours": 2.6, "load": 45 },
+            "history": [{ "time": "09:53", "text": "比对合格批次的工艺参数", "status": "working" }, { "time": "09:44", "text": "调用对应技能处理", "status": "done" }, { "time": "09:31", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "设备", "name": "设备诊断专员", "status": "working", "task": "匹配相似故障的处理办法", "metric": "1.3 秒",
+            "stats": { "steps": 58, "done": 11, "hours": 5.3, "load": 51 },
+            "history": [{ "time": "09:52", "text": "匹配相似故障的处理办法", "status": "working" }, { "time": "09:48", "text": "调用对应技能处理", "status": "done" }, { "time": "09:30", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "质检", "name": "缺陷归类专员", "status": "working", "task": "归类夜班上传的缺陷图片", "metric": "1.8 秒",
+            "stats": { "steps": 59, "done": 12, "hours": 5.5, "load": 35 },
+            "history": [{ "time": "09:50", "text": "归类夜班上传的缺陷图片", "status": "working" }, { "time": "09:44", "text": "调用对应技能处理", "status": "done" }, { "time": "09:37", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "能耗", "name": "能耗分析专员", "status": "done", "task": "已完成昨日能耗对比", "metric": "12 条",
+            "stats": { "steps": 71, "done": 4, "hours": 4.6, "load": 14 },
+            "history": [{ "time": "09:52", "text": "已完成昨日能耗对比", "status": "done" }, { "time": "09:47", "text": "写回处理结果", "status": "done" }, { "time": "09:37", "text": "读取待处理清单", "status": "done" }]
+          },
+          {
+            "tag": "备件", "name": "备件测算专员", "status": "idle", "task": "待命，月末自动启动",
+            "stats": { "steps": 9, "done": 2, "hours": 0.9, "load": 2 },
+            "history": [{ "time": "09:52", "text": "待命，月末自动启动", "status": "idle" }, { "time": "09:48", "text": "保存运行记录", "status": "done" }, { "time": "09:28", "text": "记录处理结果", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "经营分析部", "short": "经营分析",
+        "members": [
+          {
+            "tag": "归因", "name": "经营归因专员", "status": "working", "task": "分析三类产品的价差来源", "metric": "1.4 秒",
+            "stats": { "steps": 35, "done": 11, "hours": 5.9, "load": 29 },
+            "history": [{ "time": "09:49", "text": "分析三类产品的价差来源", "status": "working" }, { "time": "09:45", "text": "读取待处理清单", "status": "done" }, { "time": "09:23", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "简报", "name": "经营简报专员", "status": "done", "task": "今日经营简报已推送", "metric": "已送达",
+            "stats": { "steps": 67, "done": 13, "hours": 4.4, "load": 16 },
+            "history": [{ "time": "09:54", "text": "今日经营简报已推送", "status": "done" }, { "time": "09:48", "text": "通知相关人员", "status": "done" }, { "time": "09:35", "text": "调用对应技能处理", "status": "done" }]
+          },
+          {
+            "tag": "对标", "name": "行业对标专员", "status": "working", "task": "整理公开的行业指标", "metric": "1.3 秒",
+            "stats": { "steps": 49, "done": 9, "hours": 4.8, "load": 25 },
+            "history": [{ "time": "09:51", "text": "整理公开的行业指标", "status": "working" }, { "time": "09:48", "text": "读取待处理清单", "status": "done" }, { "time": "09:28", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "指标", "name": "指标口径专员", "status": "working", "task": "核对各报表的指标口径", "metric": "0.9 秒",
+            "stats": { "steps": 32, "done": 6, "hours": 5.6, "load": 37 },
+            "history": [{ "time": "09:55", "text": "核对各报表的指标口径", "status": "working" }, { "time": "09:50", "text": "核对输入资料", "status": "done" }, { "time": "09:34", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "看板", "name": "看板维护专员", "status": "idle", "task": "待命，指标更新后启动",
+            "stats": { "steps": 11, "done": 3, "hours": 0.9, "load": 5 },
+            "history": [{ "time": "09:52", "text": "待命，指标更新后启动", "status": "idle" }, { "time": "09:44", "text": "进入待命状态", "status": "done" }, { "time": "09:37", "text": "完成上一批任务", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "信息技术中心", "short": "信息技术",
+        "members": [
+          {
+            "tag": "接口", "name": "接口监测专员", "status": "working", "task": "监测核心接口的响应时间", "metric": "0.6 秒",
+            "stats": { "steps": 79, "done": 15, "hours": 2.9, "load": 34 },
+            "history": [{ "time": "09:52", "text": "监测核心接口的响应时间", "status": "working" }, { "time": "09:45", "text": "调用对应技能处理", "status": "done" }, { "time": "09:34", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "权限", "name": "权限检查专员", "status": "error", "task": "两组岗位权限存在冲突", "metric": "3.1 秒",
+            "stats": { "steps": 47, "done": 15, "hours": 6.3, "load": 68 },
+            "history": [{ "time": "09:51", "text": "两组岗位权限存在冲突", "status": "error" }, { "time": "09:45", "text": "重试处理请求", "status": "done" }, { "time": "09:27", "text": "读取待处理清单", "status": "done" }]
+          },
+          {
+            "tag": "测试", "name": "测试脚本专员", "status": "working", "task": "生成四条主线的测试脚本", "metric": "1.2 秒",
+            "stats": { "steps": 80, "done": 8, "hours": 3.3, "load": 53 },
+            "history": [{ "time": "09:49", "text": "生成四条主线的测试脚本", "status": "working" }, { "time": "09:41", "text": "核对输入资料", "status": "done" }, { "time": "09:33", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "手册", "name": "手册编写专员", "status": "working", "task": "整理新功能的操作步骤", "metric": "1.1 秒",
+            "stats": { "steps": 62, "done": 15, "hours": 3.5, "load": 34 },
+            "history": [{ "time": "09:51", "text": "整理新功能的操作步骤", "status": "working" }, { "time": "09:45", "text": "调用对应技能处理", "status": "done" }, { "time": "09:37", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "巡检", "name": "备份巡检专员", "status": "done", "task": "昨夜备份全部成功", "metric": "全部",
+            "stats": { "steps": 35, "done": 10, "hours": 4.9, "load": 13 },
+            "history": [{ "time": "09:55", "text": "昨夜备份全部成功", "status": "done" }, { "time": "09:47", "text": "通知相关人员", "status": "done" }, { "time": "09:34", "text": "读取待处理清单", "status": "done" }]
+          }
+        ]
+      }
+    ],
+    "bots": [
+      {
+        "name": "调度与通知", "short": "调度通知",
+        "members": [
+          {
+            "tag": "派单", "name": "任务派发机器人", "status": "working", "task": "按优先级派发待办任务", "metric": "0.5 秒",
+            "stats": { "steps": 56, "done": 16, "hours": 6.3, "load": 57 },
+            "history": [{ "time": "09:53", "text": "按优先级派发待办任务", "status": "working" }, { "time": "09:49", "text": "调用对应技能处理", "status": "done" }, { "time": "09:37", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "通知", "name": "消息通知机器人", "status": "done", "task": "今日运行提醒已送达", "metric": "已送达",
+            "stats": { "steps": 48, "done": 16, "hours": 6.2, "load": 11 },
+            "history": [{ "time": "09:51", "text": "今日运行提醒已送达", "status": "done" }, { "time": "09:43", "text": "通知相关人员", "status": "done" }, { "time": "09:27", "text": "核对输入资料", "status": "done" }]
+          },
+          {
+            "tag": "同步", "name": "文档同步机器人", "status": "working", "task": "同步新增文档到知识库", "metric": "1.2 秒",
+            "stats": { "steps": 56, "done": 10, "hours": 5.4, "load": 56 },
+            "history": [{ "time": "09:52", "text": "同步新增文档到知识库", "status": "working" }, { "time": "09:45", "text": "调用对应技能处理", "status": "done" }, { "time": "09:28", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "归档", "name": "文件归档机器人", "status": "done", "task": "已归档 38 份交付文件", "metric": "38 份",
+            "stats": { "steps": 92, "done": 14, "hours": 3, "load": 12 },
+            "history": [{ "time": "09:50", "text": "已归档 38 份交付文件", "status": "done" }, { "time": "09:47", "text": "保存运行记录", "status": "done" }, { "time": "09:37", "text": "调用对应技能处理", "status": "done" }]
+          },
+          {
+            "tag": "回执", "name": "审批回执机器人", "status": "working", "task": "回传审批结果到业务系统", "metric": "0.7 秒",
+            "stats": { "steps": 31, "done": 7, "hours": 3.5, "load": 45 },
+            "history": [{ "time": "09:52", "text": "回传审批结果到业务系统", "status": "working" }, { "time": "09:47", "text": "调用对应技能处理", "status": "done" }, { "time": "09:36", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "监控", "name": "运行监控机器人", "status": "working", "task": "检查各机器人的运行状态", "metric": "0.4 秒",
+            "stats": { "steps": 46, "done": 13, "hours": 4.6, "load": 33 },
+            "history": [{ "time": "09:55", "text": "检查各机器人的运行状态", "status": "working" }, { "time": "09:52", "text": "核对输入资料", "status": "done" }, { "time": "09:36", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "日志", "name": "日志打包机器人", "status": "waiting", "task": "等待整点打包窗口", "metric": "第 1 位",
+            "stats": { "steps": 86, "done": 10, "hours": 5.1, "load": 13 },
+            "history": [{ "time": "09:51", "text": "等待整点打包窗口", "status": "waiting" }, { "time": "09:42", "text": "提交排队申请", "status": "done" }, { "time": "09:26", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "备援", "name": "备用接管机器人", "status": "idle", "task": "待命，出现故障时接管",
+            "stats": { "steps": 10, "done": 2, "hours": 0.7, "load": 4 },
+            "history": [{ "time": "09:51", "text": "待命，出现故障时接管", "status": "idle" }, { "time": "09:47", "text": "保存运行记录", "status": "done" }, { "time": "09:33", "text": "写回上一批结果", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "财务与规划部", "short": "财务规划",
+        "members": [
+          {
+            "tag": "凭证", "name": "凭证录入机器人", "status": "working", "task": "录入已审核的报销凭证", "metric": "0.6 秒",
+            "stats": { "steps": 57, "done": 8, "hours": 4, "load": 52 },
+            "history": [{ "time": "09:54", "text": "录入已审核的报销凭证", "status": "working" }, { "time": "09:47", "text": "核对输入资料", "status": "done" }, { "time": "09:39", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "对账", "name": "银行对账机器人", "status": "done", "task": "今日银行流水已全部对平", "metric": "18 家",
+            "stats": { "steps": 28, "done": 10, "hours": 4.9, "load": 10 },
+            "history": [{ "time": "09:51", "text": "今日银行流水已全部对平", "status": "done" }, { "time": "09:42", "text": "保存运行记录", "status": "done" }, { "time": "09:25", "text": "核对输入资料", "status": "done" }]
+          },
+          {
+            "tag": "发票", "name": "发票查验机器人", "status": "working", "task": "查验进项发票的真伪", "metric": "0.9 秒",
+            "stats": { "steps": 32, "done": 12, "hours": 4.2, "load": 44 },
+            "history": [{ "time": "09:55", "text": "查验进项发票的真伪", "status": "working" }, { "time": "09:46", "text": "读取待处理清单", "status": "done" }, { "time": "09:38", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "月结", "name": "月结检查机器人", "status": "working", "task": "跟踪月结步骤的完成情况", "metric": "1.1 秒",
+            "stats": { "steps": 71, "done": 7, "hours": 4.3, "load": 31 },
+            "history": [{ "time": "09:55", "text": "跟踪月结步骤的完成情况", "status": "working" }, { "time": "09:49", "text": "读取待处理清单", "status": "done" }, { "time": "09:40", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "预算", "name": "预算提醒机器人", "status": "working", "task": "提示执行率偏高的费用项", "metric": "0.7 秒",
+            "stats": { "steps": 38, "done": 9, "hours": 6.1, "load": 48 },
+            "history": [{ "time": "09:48", "text": "提示执行率偏高的费用项", "status": "working" }, { "time": "09:42", "text": "调用对应技能处理", "status": "done" }, { "time": "09:28", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "资产", "name": "资产折旧机器人", "status": "waiting", "task": "等待月末折旧计算窗口", "metric": "第 2 位",
+            "stats": { "steps": 59, "done": 16, "hours": 3.2, "load": 21 },
+            "history": [{ "time": "09:49", "text": "等待月末折旧计算窗口", "status": "waiting" }, { "time": "09:42", "text": "检查前置条件", "status": "done" }, { "time": "09:33", "text": "完成上一批任务", "status": "done" }]
+          },
+          {
+            "tag": "报表", "name": "报表导出机器人", "status": "done", "task": "已导出 26 张财务报表", "metric": "26 张",
+            "stats": { "steps": 31, "done": 7, "hours": 6, "load": 10 },
+            "history": [{ "time": "09:52", "text": "已导出 26 张财务报表", "status": "done" }, { "time": "09:45", "text": "保存运行记录", "status": "done" }, { "time": "09:26", "text": "读取待处理清单", "status": "done" }]
+          },
+          {
+            "tag": "税表", "name": "申报填表机器人", "status": "idle", "task": "待命，申报期启动",
+            "stats": { "steps": 6, "done": 4, "hours": 1.4, "load": 4 },
+            "history": [{ "time": "09:52", "text": "待命，申报期启动", "status": "idle" }, { "time": "09:48", "text": "进入待命状态", "status": "done" }, { "time": "09:35", "text": "记录处理结果", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "销售与客户部", "short": "销售客户",
+        "members": [
+          {
+            "tag": "订单", "name": "订单录入机器人", "status": "working", "task": "录入各渠道提交的订单", "metric": "0.8 秒",
+            "stats": { "steps": 25, "done": 18, "hours": 3.9, "load": 34 },
+            "history": [{ "time": "09:51", "text": "录入各渠道提交的订单", "status": "working" }, { "time": "09:45", "text": "读取待处理清单", "status": "done" }, { "time": "09:34", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "开票", "name": "销售开票机器人", "status": "working", "task": "按发货单批量开具发票", "metric": "0.9 秒",
+            "stats": { "steps": 44, "done": 6, "hours": 5.2, "load": 42 },
+            "history": [{ "time": "09:54", "text": "按发货单批量开具发票", "status": "working" }, { "time": "09:51", "text": "调用对应技能处理", "status": "done" }, { "time": "09:42", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "价格", "name": "价格下发机器人", "status": "done", "task": "新价格已下发到全部门店", "metric": "全部",
+            "stats": { "steps": 71, "done": 16, "hours": 5.7, "load": 13 },
+            "history": [{ "time": "09:53", "text": "新价格已下发到全部门店", "status": "done" }, { "time": "09:46", "text": "通知相关人员", "status": "done" }, { "time": "09:41", "text": "核对输入资料", "status": "done" }]
+          },
+          {
+            "tag": "对账", "name": "客户对账机器人", "status": "working", "task": "发送月度对账单并回收", "metric": "1.0 秒",
+            "stats": { "steps": 68, "done": 10, "hours": 5.6, "load": 43 },
+            "history": [{ "time": "09:48", "text": "发送月度对账单并回收", "status": "working" }, { "time": "09:42", "text": "核对输入资料", "status": "done" }, { "time": "09:24", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "物流", "name": "物流跟踪机器人", "status": "working", "task": "更新在途订单的到达时间", "metric": "0.7 秒",
+            "stats": { "steps": 62, "done": 15, "hours": 6.4, "load": 36 },
+            "history": [{ "time": "09:55", "text": "更新在途订单的到达时间", "status": "working" }, { "time": "09:49", "text": "核对输入资料", "status": "done" }, { "time": "09:32", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "合同", "name": "合同归档机器人", "status": "waiting", "task": "等待签署完成的合同", "metric": "第 1 位",
+            "stats": { "steps": 76, "done": 6, "hours": 2.4, "load": 15 },
+            "history": [{ "time": "09:55", "text": "等待签署完成的合同", "status": "waiting" }, { "time": "09:49", "text": "检查前置条件", "status": "done" }, { "time": "09:30", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "返利", "name": "返利计算机器人", "status": "idle", "task": "待命，月末自动启动",
+            "stats": { "steps": 9, "done": 2, "hours": 1.1, "load": 2 },
+            "history": [{ "time": "09:48", "text": "待命，月末自动启动", "status": "idle" }, { "time": "09:42", "text": "释放占用资源", "status": "done" }, { "time": "09:24", "text": "完成上一批任务", "status": "done" }]
+          },
+          {
+            "tag": "门店", "name": "门店巡检机器人", "status": "done", "task": "已汇总 64 家门店的检查表", "metric": "64 家",
+            "stats": { "steps": 37, "done": 11, "hours": 2.6, "load": 13 },
+            "history": [{ "time": "09:50", "text": "已汇总 64 家门店的检查表", "status": "done" }, { "time": "09:46", "text": "通知相关人员", "status": "done" }, { "time": "09:33", "text": "读取待处理清单", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "数据管理中心", "short": "数据管理",
+        "members": [
+          {
+            "tag": "查重", "name": "物料查重机器人", "status": "working", "task": "比对新增物料的关键字段", "metric": "1.4 秒",
+            "stats": { "steps": 87, "done": 7, "hours": 4.3, "load": 26 },
+            "history": [{ "time": "09:50", "text": "比对新增物料的关键字段", "status": "working" }, { "time": "09:47", "text": "调用对应技能处理", "status": "done" }, { "time": "09:37", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "客户", "name": "客户合并机器人", "status": "working", "task": "合并重复的客户档案", "metric": "1.5 秒",
+            "stats": { "steps": 57, "done": 14, "hours": 5.1, "load": 53 },
+            "history": [{ "time": "09:49", "text": "合并重复的客户档案", "status": "working" }, { "time": "09:44", "text": "调用对应技能处理", "status": "done" }, { "time": "09:32", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "迁移", "name": "数据迁移机器人", "status": "working", "task": "分批装载历史业务数据", "metric": "1.6 秒",
+            "stats": { "steps": 92, "done": 17, "hours": 2.8, "load": 54 },
+            "history": [{ "time": "09:51", "text": "分批装载历史业务数据", "status": "working" }, { "time": "09:47", "text": "核对输入资料", "status": "done" }, { "time": "09:29", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "质量", "name": "数据检查机器人", "status": "working", "task": "拦截缺少必填项的申请单", "metric": "0.7 秒",
+            "stats": { "steps": 47, "done": 15, "hours": 3, "load": 54 },
+            "history": [{ "time": "09:50", "text": "拦截缺少必填项的申请单", "status": "working" }, { "time": "09:47", "text": "调用对应技能处理", "status": "done" }, { "time": "09:30", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "切片", "name": "文档切分机器人", "status": "working", "task": "切分今日新增的文档", "metric": "0.9 秒",
+            "stats": { "steps": 50, "done": 7, "hours": 6.6, "load": 32 },
+            "history": [{ "time": "09:52", "text": "切分今日新增的文档", "status": "working" }, { "time": "09:44", "text": "核对输入资料", "status": "done" }, { "time": "09:30", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "分发", "name": "数据分发机器人", "status": "waiting", "task": "等待下游系统的接收窗口", "metric": "第 2 位",
+            "stats": { "steps": 72, "done": 11, "hours": 3.2, "load": 15 },
+            "history": [{ "time": "09:52", "text": "等待下游系统的接收窗口", "status": "waiting" }, { "time": "09:47", "text": "提交排队申请", "status": "done" }, { "time": "09:39", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "脱敏", "name": "测试数据机器人", "status": "done", "task": "测试环境数据已处理完成", "metric": "12 库",
+            "stats": { "steps": 35, "done": 12, "hours": 3.8, "load": 9 },
+            "history": [{ "time": "09:54", "text": "测试环境数据已处理完成", "status": "done" }, { "time": "09:47", "text": "通知相关人员", "status": "done" }, { "time": "09:31", "text": "核对输入资料", "status": "done" }]
+          },
+          {
+            "tag": "字典", "name": "字典更新机器人", "status": "idle", "task": "待命，每日定时启动",
+            "stats": { "steps": 14, "done": 4, "hours": 1.1, "load": 3 },
+            "history": [{ "time": "09:50", "text": "待命，每日定时启动", "status": "idle" }, { "time": "09:45", "text": "释放占用资源", "status": "done" }, { "time": "09:24", "text": "完成上一批任务", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "客户服务中心", "short": "客户服务",
+        "members": [
+          {
+            "tag": "问答", "name": "在线问答机器人", "status": "working", "task": "答复高频的操作类问题", "metric": "0.6 秒",
+            "stats": { "steps": 39, "done": 10, "hours": 5.4, "load": 45 },
+            "history": [{ "time": "09:49", "text": "答复高频的操作类问题", "status": "working" }, { "time": "09:42", "text": "核对输入资料", "status": "done" }, { "time": "09:25", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "工单", "name": "工单分派机器人", "status": "working", "task": "按问题类型分派工单", "metric": "0.8 秒",
+            "stats": { "steps": 69, "done": 6, "hours": 3.6, "load": 27 },
+            "history": [{ "time": "09:54", "text": "按问题类型分派工单", "status": "working" }, { "time": "09:50", "text": "读取待处理清单", "status": "done" }, { "time": "09:30", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "录音", "name": "录音转写机器人", "status": "working", "task": "转写客服热线录音", "metric": "1.3 秒",
+            "stats": { "steps": 74, "done": 16, "hours": 3.1, "load": 43 },
+            "history": [{ "time": "09:55", "text": "转写客服热线录音", "status": "working" }, { "time": "09:46", "text": "调用对应技能处理", "status": "done" }, { "time": "09:40", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "回访", "name": "满意度回访机器人", "status": "done", "task": "今日回访问卷已发出", "metric": "96 份",
+            "stats": { "steps": 88, "done": 6, "hours": 6.3, "load": 9 },
+            "history": [{ "time": "09:55", "text": "今日回访问卷已发出", "status": "done" }, { "time": "09:50", "text": "写回处理结果", "status": "done" }, { "time": "09:33", "text": "核对输入资料", "status": "done" }]
+          },
+          {
+            "tag": "公告", "name": "停机公告机器人", "status": "idle", "task": "待命，发布前一天启动",
+            "stats": { "steps": 16, "done": 2, "hours": 0.7, "load": 4 },
+            "history": [{ "time": "09:54", "text": "待命，发布前一天启动", "status": "idle" }, { "time": "09:51", "text": "进入待命状态", "status": "done" }, { "time": "09:34", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "知识", "name": "问答更新机器人", "status": "working", "task": "把新答案同步到知识库", "metric": "1.0 秒",
+            "stats": { "steps": 73, "done": 16, "hours": 4.8, "load": 33 },
+            "history": [{ "time": "09:51", "text": "把新答案同步到知识库", "status": "working" }, { "time": "09:43", "text": "核对输入资料", "status": "done" }, { "time": "09:30", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "值守", "name": "夜间值守机器人", "status": "idle", "task": "待命，晚八点启动",
+            "stats": { "steps": 7, "done": 3, "hours": 1, "load": 4 },
+            "history": [{ "time": "09:50", "text": "待命，晚八点启动", "status": "idle" }, { "time": "09:45", "text": "释放占用资源", "status": "done" }, { "time": "09:25", "text": "完成上一批任务", "status": "done" }]
+          },
+          {
+            "tag": "催办", "name": "超时催办机器人", "status": "waiting", "task": "等待超时工单名单", "metric": "第 1 位",
+            "stats": { "steps": 55, "done": 4, "hours": 5.8, "load": 22 },
+            "history": [{ "time": "09:54", "text": "等待超时工单名单", "status": "waiting" }, { "time": "09:46", "text": "提交排队申请", "status": "done" }, { "time": "09:35", "text": "更新处理进度", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "采购与供应部", "short": "采购供应",
+        "members": [
+          {
+            "tag": "申请", "name": "采购申请机器人", "status": "working", "task": "校验申请单的预算与编码", "metric": "0.9 秒",
+            "stats": { "steps": 42, "done": 9, "hours": 4.4, "load": 49 },
+            "history": [{ "time": "09:55", "text": "校验申请单的预算与编码", "status": "working" }, { "time": "09:52", "text": "读取待处理清单", "status": "done" }, { "time": "09:38", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "订单", "name": "采购下单机器人", "status": "working", "task": "按已定标结果生成订单", "metric": "1.0 秒",
+            "stats": { "steps": 79, "done": 17, "hours": 2.4, "load": 54 },
+            "history": [{ "time": "09:48", "text": "按已定标结果生成订单", "status": "working" }, { "time": "09:41", "text": "读取待处理清单", "status": "done" }, { "time": "09:27", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "到货", "name": "到货登记机器人", "status": "error", "task": "到货单图片识别响应变慢", "metric": "2.8 秒",
+            "stats": { "steps": 73, "done": 9, "hours": 4.4, "load": 82 },
+            "history": [{ "time": "09:53", "text": "到货单图片识别响应变慢", "status": "error" }, { "time": "09:46", "text": "重试处理请求", "status": "done" }, { "time": "09:37", "text": "读取待处理清单", "status": "done" }]
+          },
+          {
+            "tag": "入库", "name": "入库过账机器人", "status": "working", "task": "按验收结果登记入库", "metric": "0.8 秒",
+            "stats": { "steps": 26, "done": 6, "hours": 6.3, "load": 25 },
+            "history": [{ "time": "09:48", "text": "按验收结果登记入库", "status": "working" }, { "time": "09:45", "text": "核对输入资料", "status": "done" }, { "time": "09:23", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "询价", "name": "询价发送机器人", "status": "done", "task": "询价单已发送给供应商", "metric": "46 份",
+            "stats": { "steps": 86, "done": 5, "hours": 5.4, "load": 10 },
+            "history": [{ "time": "09:54", "text": "询价单已发送给供应商", "status": "done" }, { "time": "09:48", "text": "保存运行记录", "status": "done" }, { "time": "09:38", "text": "读取待处理清单", "status": "done" }]
+          },
+          {
+            "tag": "库存", "name": "库存盘点机器人", "status": "working", "task": "比对账面与实盘数量", "metric": "1.1 秒",
+            "stats": { "steps": 61, "done": 6, "hours": 3.3, "load": 28 },
+            "history": [{ "time": "09:48", "text": "比对账面与实盘数量", "status": "working" }, { "time": "09:42", "text": "调用对应技能处理", "status": "done" }, { "time": "09:22", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "运单", "name": "运单结算机器人", "status": "waiting", "task": "等待承运商回传签收单", "metric": "第 2 位",
+            "stats": { "steps": 44, "done": 7, "hours": 3.6, "load": 20 },
+            "history": [{ "time": "09:54", "text": "等待承运商回传签收单", "status": "waiting" }, { "time": "09:49", "text": "检查前置条件", "status": "done" }, { "time": "09:34", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "退货", "name": "退货登记机器人", "status": "idle", "task": "待命，出现退货时启动",
+            "stats": { "steps": 9, "done": 2, "hours": 1, "load": 5 },
+            "history": [{ "time": "09:55", "text": "待命，出现退货时启动", "status": "idle" }, { "time": "09:48", "text": "保存运行记录", "status": "done" }, { "time": "09:36", "text": "记录处理结果", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "生产与设备部", "short": "生产设备",
+        "members": [
+          {
+            "tag": "报工", "name": "工单报工机器人", "status": "working", "task": "登记各工序的完工数量", "metric": "0.7 秒",
+            "stats": { "steps": 50, "done": 16, "hours": 3.5, "load": 34 },
+            "history": [{ "time": "09:50", "text": "登记各工序的完工数量", "status": "working" }, { "time": "09:47", "text": "核对输入资料", "status": "done" }, { "time": "09:27", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "领料", "name": "领料过账机器人", "status": "working", "task": "按工单登记领料数量", "metric": "0.8 秒",
+            "stats": { "steps": 34, "done": 8, "hours": 3.8, "load": 44 },
+            "history": [{ "time": "09:51", "text": "按工单登记领料数量", "status": "working" }, { "time": "09:47", "text": "调用对应技能处理", "status": "done" }, { "time": "09:27", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "点检", "name": "设备点检机器人", "status": "done", "task": "今日点检记录已汇总", "metric": "128 条",
+            "stats": { "steps": 74, "done": 9, "hours": 2.8, "load": 16 },
+            "history": [{ "time": "09:50", "text": "今日点检记录已汇总", "status": "done" }, { "time": "09:42", "text": "通知相关人员", "status": "done" }, { "time": "09:26", "text": "核对输入资料", "status": "done" }]
+          },
+          {
+            "tag": "维修", "name": "维修派工机器人", "status": "working", "task": "把维修申请派给对应班组", "metric": "0.9 秒",
+            "stats": { "steps": 70, "done": 13, "hours": 4.2, "load": 50 },
+            "history": [{ "time": "09:51", "text": "把维修申请派给对应班组", "status": "working" }, { "time": "09:45", "text": "调用对应技能处理", "status": "done" }, { "time": "09:28", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "质检", "name": "质检登记机器人", "status": "working", "task": "登记检验结果并放行", "metric": "1.0 秒",
+            "stats": { "steps": 53, "done": 13, "hours": 6.5, "load": 36 },
+            "history": [{ "time": "09:55", "text": "登记检验结果并放行", "status": "working" }, { "time": "09:48", "text": "读取待处理清单", "status": "done" }, { "time": "09:32", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "能耗", "name": "能耗采集机器人", "status": "working", "task": "采集各车间的电表读数", "metric": "0.5 秒",
+            "stats": { "steps": 82, "done": 16, "hours": 6.4, "load": 27 },
+            "history": [{ "time": "09:53", "text": "采集各车间的电表读数", "status": "working" }, { "time": "09:45", "text": "核对输入资料", "status": "done" }, { "time": "09:36", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "图纸", "name": "图纸下发机器人", "status": "waiting", "task": "等待设计变更审批", "metric": "第 1 位",
+            "stats": { "steps": 88, "done": 15, "hours": 2.7, "load": 20 },
+            "history": [{ "time": "09:49", "text": "等待设计变更审批", "status": "waiting" }, { "time": "09:40", "text": "检查前置条件", "status": "done" }, { "time": "09:36", "text": "完成上一批任务", "status": "done" }]
+          },
+          {
+            "tag": "排产", "name": "排产同步机器人", "status": "done", "task": "排程已同步到车间看板", "metric": "全部",
+            "stats": { "steps": 32, "done": 14, "hours": 4.8, "load": 10 },
+            "history": [{ "time": "09:50", "text": "排程已同步到车间看板", "status": "done" }, { "time": "09:46", "text": "保存运行记录", "status": "done" }, { "time": "09:25", "text": "调用对应技能处理", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "经营分析部", "short": "经营分析",
+        "members": [
+          {
+            "tag": "采集", "name": "指标采集机器人", "status": "working", "task": "采集各系统的经营指标", "metric": "1.2 秒",
+            "stats": { "steps": 69, "done": 12, "hours": 3.5, "load": 58 },
+            "history": [{ "time": "09:50", "text": "采集各系统的经营指标", "status": "working" }, { "time": "09:45", "text": "核对输入资料", "status": "done" }, { "time": "09:32", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "看板", "name": "看板刷新机器人", "status": "done", "task": "18 项经营指标已刷新", "metric": "18 项",
+            "stats": { "steps": 64, "done": 12, "hours": 4.3, "load": 9 },
+            "history": [{ "time": "09:51", "text": "18 项经营指标已刷新", "status": "done" }, { "time": "09:43", "text": "保存运行记录", "status": "done" }, { "time": "09:38", "text": "调用对应技能处理", "status": "done" }]
+          },
+          {
+            "tag": "简报", "name": "简报推送机器人", "status": "done", "task": "今日简报已推送到管理层", "metric": "已送达",
+            "stats": { "steps": 48, "done": 12, "hours": 5.7, "load": 12 },
+            "history": [{ "time": "09:52", "text": "今日简报已推送到管理层", "status": "done" }, { "time": "09:44", "text": "通知相关人员", "status": "done" }, { "time": "09:38", "text": "调用对应技能处理", "status": "done" }]
+          },
+          {
+            "tag": "对标", "name": "公开数据机器人", "status": "working", "task": "抓取公开的行业数据", "metric": "1.4 秒",
+            "stats": { "steps": 42, "done": 6, "hours": 6.2, "load": 28 },
+            "history": [{ "time": "09:54", "text": "抓取公开的行业数据", "status": "working" }, { "time": "09:47", "text": "调用对应技能处理", "status": "done" }, { "time": "09:33", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "核对", "name": "口径核对机器人", "status": "working", "task": "比对两张报表的合计数", "metric": "0.9 秒",
+            "stats": { "steps": 42, "done": 8, "hours": 2.4, "load": 44 },
+            "history": [{ "time": "09:50", "text": "比对两张报表的合计数", "status": "working" }, { "time": "09:45", "text": "核对输入资料", "status": "done" }, { "time": "09:28", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "汇总", "name": "周报汇总机器人", "status": "waiting", "task": "等待各单位提交周报", "metric": "第 1 位",
+            "stats": { "steps": 26, "done": 4, "hours": 5.8, "load": 15 },
+            "history": [{ "time": "09:54", "text": "等待各单位提交周报", "status": "waiting" }, { "time": "09:50", "text": "核对输入资料", "status": "done" }, { "time": "09:33", "text": "完成上一批任务", "status": "done" }]
+          },
+          {
+            "tag": "预警", "name": "指标预警机器人", "status": "working", "task": "检查超出范围的指标", "metric": "0.6 秒",
+            "stats": { "steps": 62, "done": 10, "hours": 6.4, "load": 57 },
+            "history": [{ "time": "09:51", "text": "检查超出范围的指标", "status": "working" }, { "time": "09:47", "text": "读取待处理清单", "status": "done" }, { "time": "09:31", "text": "更新处理进度", "status": "done" }]
+          },
+          {
+            "tag": "存档", "name": "报表存档机器人", "status": "idle", "task": "待命，月末自动启动",
+            "stats": { "steps": 14, "done": 4, "hours": 0.3, "load": 4 },
+            "history": [{ "time": "09:52", "text": "待命，月末自动启动", "status": "idle" }, { "time": "09:49", "text": "保存运行记录", "status": "done" }, { "time": "09:28", "text": "写回上一批结果", "status": "done" }]
+          }
+        ]
+      },
+      {
+        "name": "信息技术中心", "short": "信息技术",
+        "members": [
+          {
+            "tag": "账号", "name": "账号开通机器人", "status": "working", "task": "按审批结果开通账号", "metric": "0.8 秒",
+            "stats": { "steps": 37, "done": 14, "hours": 5.2, "load": 33 },
+            "history": [{ "time": "09:50", "text": "按审批结果开通账号", "status": "working" }, { "time": "09:43", "text": "调用对应技能处理", "status": "done" }, { "time": "09:31", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "权限", "name": "权限配置机器人", "status": "error", "task": "两组岗位权限存在冲突", "metric": "3.1 秒",
+            "stats": { "steps": 40, "done": 15, "hours": 6.2, "load": 70 },
+            "history": [{ "time": "09:52", "text": "两组岗位权限存在冲突", "status": "error" }, { "time": "09:45", "text": "通知责任人", "status": "done" }, { "time": "09:36", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "发布", "name": "版本发布机器人", "status": "waiting", "task": "等待发布审批", "metric": "第 1 位",
+            "stats": { "steps": 56, "done": 18, "hours": 3.3, "load": 18 },
+            "history": [{ "time": "09:53", "text": "等待发布审批", "status": "waiting" }, { "time": "09:45", "text": "提交排队申请", "status": "done" }, { "time": "09:32", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "测试", "name": "自动测试机器人", "status": "working", "task": "执行四条主线的回归测试", "metric": "1.3 秒",
+            "stats": { "steps": 74, "done": 15, "hours": 5.3, "load": 39 },
+            "history": [{ "time": "09:52", "text": "执行四条主线的回归测试", "status": "working" }, { "time": "09:48", "text": "读取待处理清单", "status": "done" }, { "time": "09:40", "text": "写回上一批结果", "status": "done" }]
+          },
+          {
+            "tag": "备份", "name": "数据备份机器人", "status": "done", "task": "昨夜备份全部成功", "metric": "全部",
+            "stats": { "steps": 68, "done": 5, "hours": 6, "load": 8 },
+            "history": [{ "time": "09:50", "text": "昨夜备份全部成功", "status": "done" }, { "time": "09:44", "text": "通知相关人员", "status": "done" }, { "time": "09:27", "text": "读取待处理清单", "status": "done" }]
+          },
+          {
+            "tag": "证书", "name": "证书到期机器人", "status": "idle", "task": "待命，每日检查一次",
+            "stats": { "steps": 14, "done": 4, "hours": 1.5, "load": 3 },
+            "history": [{ "time": "09:49", "text": "待命，每日检查一次", "status": "idle" }, { "time": "09:45", "text": "保存运行记录", "status": "done" }, { "time": "09:35", "text": "完成上一批任务", "status": "done" }]
+          },
+          {
+            "tag": "作业", "name": "后台作业机器人", "status": "working", "task": "重跑失败的后台作业", "metric": "0.9 秒",
+            "stats": { "steps": 30, "done": 17, "hours": 6, "load": 48 },
+            "history": [{ "time": "09:50", "text": "重跑失败的后台作业", "status": "working" }, { "time": "09:44", "text": "核对输入资料", "status": "done" }, { "time": "09:30", "text": "记录处理结果", "status": "done" }]
+          },
+          {
+            "tag": "日志", "name": "日志分析机器人", "status": "working", "task": "归类系统错误日志", "metric": "1.1 秒",
+            "stats": { "steps": 86, "done": 5, "hours": 3, "load": 41 },
+            "history": [{ "time": "09:54", "text": "归类系统错误日志", "status": "working" }, { "time": "09:49", "text": "核对输入资料", "status": "done" }, { "time": "09:32", "text": "记录处理结果", "status": "done" }]
+          }
+        ]
+      }
+    ]
+  },
+  "metrics": { "savedDays": 1180, "closure": 90.6, "gpu": 71, "tokens": "39.6k", "growth": 13.4, "indexed": 98.1, "recall": 93.8, "searchP95": 72, "catalogs": 4, "tiers": "三级" }
+}

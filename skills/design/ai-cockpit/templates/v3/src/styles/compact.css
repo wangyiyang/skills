@@ -1,0 +1,59 @@
+/* ==================== RESPONSIVE ADAPTATION (1280×720 / 1440×900 / 1920×1080) ==================== */
+@media (max-width: 1720px) {
+  .brand-sub { display: none; }
+}
+@media (max-width: 1580px) {
+  .clock-date { display: none; }
+}
+@media (max-width: 1360px), (max-height: 760px) {
+  :root { --header-h: 44px; }
+  .view-tab { padding: 0 10px; font-size: 13px; }
+  .hud-btn { padding: 0 8px; }
+  .v1-kpi-rail { padding: 5px 14px; }
+  .kpi-station { padding: 1px 10px; }
+  .kpi-big-num { font-size: 24px; }
+  .v1-right-deck {
+    min-width: 406px;
+    padding: 8px 12px 8px 13px;
+    gap: 6px;
+  }
+  .domain-tile { padding: 4px 7px; gap: 2px; }
+  .skill-row { min-height: 27px; padding: 3px 7px; }
+  .v1-detail-cabin { min-height: 204px; gap: 5px; padding-top: 6px; }
+  .dq-val { font-size: 14px; }
+  .neural-ticker { padding: 5px 8px; min-height: 74px; }
+  .ticker-head { margin-bottom: 3px; padding-bottom: 3px; }
+  .ticker-line { font-size: 12px; padding: 1px 3px; }
+  .ticker-line:nth-child(n+4) { display: none; }
+  .kb-hero-band { padding: 6px 14px; gap: 10px; }
+  .kb-big-num { font-size: clamp(26px, 2.5vw, 40px); }
+  .spectrum-deck {
+    min-width: 382px;
+    padding: 8px 12px 8px 13px;
+    gap: 7px;
+  }
+  .energy-bars-list { gap: 4px; }
+  .energy-cells { height: 6px; }
+  .tower-status-bar { top: 8px; padding: 3px 6px; }
+  .tower-dept-wrap { top: 8px; }
+  .tower-left-dock { width: 222px; top: 10px; bottom: 102px; padding: 6px 8px 5px 10px; }
+  .tower-dock-head { padding-bottom: 4px; margin-bottom: 4px; }
+  .floor-item { padding: 2.5px 6px; gap: 5px; }
+  .fi-mid { gap: 2px; }
+  .tower-feed-dock { width: 280px; height: 92px; bottom: 10px; padding: 5px 9px; }
+  .tower-right-deck { width: 318px; top: 44px; bottom: 10px; gap: 6px; }
+  .tower-summary-card { padding: 8px 11px 7px 11px; gap: 4px; }
+  .tsc-hero-num { font-size: 28px; }
+  .unit-row { padding: 4.5px 7px; }
+  .tower-zoom-bar { bottom: 10px; }
+  .optical-toast { top: 122px; }
+  .unit-detail-hero { padding: 8px 11px 7px 11px; gap: 5px; }
+  .unit-detail-body { padding: 8px 11px 7px 11px; gap: 6px; }
+  .udb-stat strong { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-led, .sr-dot, .ticker-line, .ingest-line {
+    animation: none !important;
+  }
+}

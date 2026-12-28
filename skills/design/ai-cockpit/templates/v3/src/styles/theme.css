@@ -1,0 +1,178 @@
+:root {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "DIN Alternate", Menlo, Monaco, Consolas, ui-monospace, monospace;
+
+  /* 深色主题 */
+  --bg-void: #030812;
+  --bg-deep: #060E1C;
+  --bg-radial-core: rgba(0, 152, 228, 0.18);
+  --bg-radial-mid: rgba(5, 24, 54, 0.34);
+  --bg-radial-edge: #01040B;
+
+  --surface-glass: rgba(5, 14, 30, 0.68);
+  --surface-glass-strong: rgba(7, 18, 38, 0.90);
+  --surface-pill: rgba(9, 28, 54, 0.62);
+  --surface-pill-hover: rgba(12, 46, 86, 0.84);
+  --surface-row-hover: rgba(0, 232, 255, 0.08);
+  --surface-row-active: rgba(0, 232, 255, 0.15);
+
+  --ink-1: #F0F8FF;
+  --ink-2: #BDD6EE;
+  --ink-3: #89ABC9;
+
+  --cyan: #00EAFF;
+  --cyan-text: #00EAFF;
+  --cyan-soft: rgba(0, 234, 255, 0.12);
+  --cobalt: #38BDF8;
+  --cobalt-deep: #3B82F6;
+  --gold: #FFB020;
+  --gold-text: #FFC44D;
+  --gold-soft: rgba(255, 176, 32, 0.15);
+  --crimson: #FF3355;
+  --crimson-text: #FF627D;
+  --crimson-soft: rgba(255, 51, 85, 0.16);
+  --emerald: #34D399;
+
+  --hairline: rgba(0, 234, 255, 0.24);
+  --hairline-strong: rgba(0, 234, 255, 0.54);
+  --hairline-subtle: rgba(130, 178, 220, 0.17);
+  --reticle-corner: rgba(0, 234, 255, 0.78);
+
+  --glow-cyan: rgba(0, 234, 255, 0.36);
+  --glow-gold: rgba(255, 176, 32, 0.36);
+  --glow-crimson: rgba(255, 51, 85, 0.42);
+  --grid-dot: rgba(0, 234, 255, 0.048);
+  --scanline-opacity: 0.026;
+  --glass-blur: blur(12px);
+  --shadow-float: 0 12px 36px rgba(0, 4, 14, 0.56);
+
+  --header-h: 48px;
+}
+
+html[data-theme="light"] {
+  /* 浅色主题 */
+  --bg-void: #EEF4FA;
+  --bg-deep: #E3ECF5;
+  --bg-radial-core: rgba(255, 255, 255, 0.96);
+  --bg-radial-mid: rgba(224, 236, 249, 0.56);
+  --bg-radial-edge: #DCE8F4;
+
+  --surface-glass: rgba(247, 251, 255, 0.84);
+  --surface-glass-strong: rgba(255, 255, 255, 0.96);
+  --surface-pill: rgba(255, 255, 255, 0.84);
+  --surface-pill-hover: rgba(222, 236, 250, 0.96);
+  --surface-row-hover: rgba(2, 132, 199, 0.08);
+  --surface-row-active: rgba(2, 132, 199, 0.15);
+
+  --ink-1: #0A192F;
+  --ink-2: #243B53;
+  --ink-3: #46607A;
+
+  --cyan: #0284C7;
+  --cyan-text: #0369A1;
+  --cyan-soft: rgba(2, 132, 199, 0.10);
+  --cobalt: #0369A1;
+  --cobalt-deep: #1D4ED8;
+  --gold: #B45309;
+  --gold-text: #9A4306;
+  --gold-soft: rgba(180, 83, 9, 0.12);
+  --crimson: #C81E3A;
+  --crimson-text: #BE123C;
+  --crimson-soft: rgba(190, 18, 60, 0.11);
+  --emerald: #047857;
+
+  --hairline: rgba(2, 132, 199, 0.26);
+  --hairline-strong: rgba(3, 105, 161, 0.58);
+  --hairline-subtle: rgba(10, 25, 47, 0.13);
+  --reticle-corner: rgba(3, 105, 161, 0.72);
+
+  --glow-cyan: rgba(2, 132, 199, 0.16);
+  --glow-gold: rgba(180, 83, 9, 0.16);
+  --glow-crimson: rgba(190, 18, 60, 0.20);
+  --grid-dot: rgba(3, 105, 161, 0.065);
+  --scanline-opacity: 0.010;
+  --shadow-float: 0 10px 28px rgba(10, 25, 47, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] { display: none !important; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-void);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  font-synthesis: none;
+  line-break: strict;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 68% 58% at 38% 50%, var(--bg-radial-core), transparent 72%),
+    radial-gradient(circle at 50% 50%, var(--bg-radial-mid), var(--bg-radial-edge)),
+    linear-gradient(to right, var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: var(--scanline-opacity);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 234, 255, 0.52) 0px,
+    rgba(0, 234, 255, 0.52) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Precision FUI Corner Reticle Helper */
+.fui-frame {
+  position: relative;
+  background: var(--surface-glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+.fui-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--reticle-corner), var(--reticle-corner)) top left / 8px 1.5px no-repeat,
+    linear-gradient(var(--reticle-corner), var(--reticle-corner)) top left / 1.5px 8px no-repeat,
+    linear-gradient(var(--reticle-corner), var(--reticle-corner)) top right / 8px 1.5px no-repeat,
+    linear-gradient(var(--reticle-corner), var(--reticle-corner)) top right / 1.5px 8px no-repeat,
+    linear-gradient(var(--reticle-corner), var(--reticle-corner)) bottom left / 8px 1.5px no-repeat,
+    linear-gradient(var(--reticle-corner), var(--reticle-corner)) bottom left / 1.5px 8px no-repeat,
+    linear-gradient(var(--reticle-corner), var(--reticle-corner)) bottom right / 8px 1.5px no-repeat,
+    linear-gradient(var(--reticle-corner), var(--reticle-corner)) bottom right / 1.5px 8px no-repeat;
+}

@@ -1,0 +1,70 @@
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+
+  --bg-base: #060910;
+  --surface: rgba(11, 16, 25, 0.74);
+  --surface-strong: rgba(13, 19, 30, 0.90);
+  --border: rgba(255, 255, 255, 0.095);
+  --border-gold: rgba(216, 181, 108, 0.38);
+  --hairline: rgba(255, 255, 255, 0.075);
+  --text-primary: #F1F5F9;
+  --text-secondary: #A9BACD;
+  --text-muted: #7C90A6;
+  --cyan: #6EC5E2;
+  --cyan-soft: rgba(110, 197, 226, 0.13);
+  --gold: #D8B56C;
+  --gold-bright: #F0DFB6;
+  --gold-soft: rgba(216, 181, 108, 0.14);
+  --red: #E54858;
+  --red-soft: rgba(229, 72, 88, 0.15);
+  --ok: #38C99A;
+  --ok-soft: rgba(56, 201, 154, 0.14);
+  --top-fade: linear-gradient(180deg, rgba(6, 9, 16, 0.92) 0%, rgba(6, 9, 16, 0.52) 66%, rgba(6, 9, 16, 0) 100%);
+  --bottom-fade: linear-gradient(0deg, rgba(6, 9, 16, 0.80) 0%, rgba(6, 9, 16, 0) 100%);
+  --glow-gold: 0 2px 18px rgba(216, 181, 108, 0.20);
+  --glow-cyan: 0 2px 14px rgba(110, 197, 226, 0.14);
+  --btn-bg: rgba(18, 25, 38, 0.68);
+  --btn-hover: rgba(255, 255, 255, 0.08);
+  --btn-active-bg: rgba(216, 181, 108, 0.16);
+  --btn-active-border: rgba(216, 181, 108, 0.56);
+  --shadow-panel: 0 20px 52px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --tag-bg: rgba(255, 255, 255, 0.045);
+  --row-hover: rgba(255, 255, 255, 0.06);
+  --row-active: rgba(216, 181, 108, 0.15);
+  --scroll-thumb: rgba(216, 181, 108, 0.28);
+}
+
+html[data-theme="light"] {
+  --bg-base: #F3F4F0;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.95);
+  --border: rgba(17, 24, 39, 0.10);
+  --border-gold: rgba(154, 107, 30, 0.36);
+  --hairline: rgba(17, 24, 39, 0.08);
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #556275;
+  --cyan: #185A82;
+  --cyan-soft: rgba(24, 90, 130, 0.10);
+  --gold: #9A6B1E;
+  --gold-bright: #7A5212;
+  --gold-soft: rgba(154, 107, 30, 0.11);
+  --red: #C82333;
+  --red-soft: rgba(200, 35, 51, 0.10);
+  --ok: #0F7656;
+  --ok-soft: rgba(15, 118, 86, 0.10);
+  --top-fade: linear-gradient(180deg, rgba(243, 244, 240, 0.94) 0%, rgba(243, 244, 240, 0.62) 68%, rgba(243, 244, 240, 0) 100%);
+  --bottom-fade: linear-gradient(0deg, rgba(243, 244, 240, 0.80) 0%, rgba(243, 244, 240, 0) 100%);
+  --glow-gold: none;
+  --glow-cyan: none;
+  --btn-bg: rgba(255, 255, 255, 0.84);
+  --btn-hover: rgba(17, 24, 39, 0.05);
+  --btn-active-bg: rgba(154, 107, 30, 0.12);
+  --btn-active-border: rgba(154, 107, 30, 0.55);
+  --shadow-panel: 0 14px 36px rgba(17, 24, 39, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --tag-bg: rgba(17, 24, 39, 0.04);
+  --row-hover: rgba(17, 24, 39, 0.05);
+  --row-active: rgba(154, 107, 30, 0.12);
+  --scroll-thumb: rgba(154, 107, 30, 0.28);
+}
