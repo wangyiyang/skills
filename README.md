@@ -1,6 +1,6 @@
 # Agent Skills
 
-中文 · [English](README.en.md)
+中文 · [English](README.en.md) · [在线技能目录](https://www.wangyiyang.cc/skills/)
 
 这里统一维护开发、金融、设计和写作四类技能。使用 [Skills CLI](https://skills.sh/docs/cli) 按名称安装即可，不必复制整个仓库。
 

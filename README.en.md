@@ -1,6 +1,6 @@
 # Agent Skills
 
-[中文](README.md) · English
+[中文](README.md) · English · [Online Catalog](https://www.wangyiyang.cc/skills/)
 
 Install development, finance, design, and writing skills by name with the [Skills CLI](https://skills.sh/docs/cli). Each skill includes its own instructions and supporting files.
 
