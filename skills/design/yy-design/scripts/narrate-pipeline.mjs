@@ -34,16 +34,36 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const SKILL_ROOT = path.resolve(__dirname, '..');
+const TTS_PROVIDERS = Object.freeze({
+  minimax: 'tts-minimax.mjs',
+  doubao: 'tts-doubao.mjs',
+});
+
+export function resolveTtsScript(provider, scriptsDir = __dirname) {
+  if (typeof provider !== 'string' || !Object.prototype.hasOwnProperty.call(TTS_PROVIDERS, provider)) {
+    throw new Error(`不支持的 TTS_PROVIDER: "${provider}"（仅支持 ${Object.keys(TTS_PROVIDERS).join(' / ')}）`);
+  }
+  return path.join(scriptsDir, TTS_PROVIDERS[provider]);
+}
+
+export async function withTempWorkspace(fn) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'yy-narrate-'));
+  try {
+    return await fn(tmpDir);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
 const TTS_PROVIDER = process.env.TTS_PROVIDER || 'minimax';
-const TTS_SCRIPT = path.join(__dirname,
-  TTS_PROVIDER === 'doubao' ? 'tts-doubao.mjs' : 'tts-minimax.mjs'
-);
 
 function parseArgs(argv) {
   const args = {};
@@ -142,13 +162,14 @@ let timestampsBroken = false; // 时间戳请求失败一次后，后续 chunk �
 
 function callTTS(text, outPath, opts) {
   // 同意门已在本管线入口过（见 main），子进程直接带 --yes（不认识的 TTS 脚本会忽略该参数）
+  const ttsScript = resolveTtsScript(TTS_PROVIDER, __dirname);
   const args = ['--text', text, '--out', outPath, '--yes'];
   if (opts.voice) args.push('--voice', opts.voice);
   if (opts.speed) args.push('--speed', String(opts.speed));
   const wantTimestamps = opts.timestamps && !timestampsBroken;
   if (wantTimestamps) args.push('--timestamps');
   try {
-    const out = execFileSync('node', [TTS_SCRIPT, ...args], {
+    const out = execFileSync('node', [ttsScript, ...args], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'inherit'],
     });
@@ -158,7 +179,7 @@ function callTTS(text, outPath, opts) {
     // 字级时间戳可能不被当前音色/资源支持（仅 2.0 资源+中英文）——降级重试，不带时间戳
     timestampsBroken = true;
     console.error('[narrate] ⚠ 带 --timestamps 的 TTS 失败，降级为无时间戳模式（timeline 不含 words，卡拉OK字幕不可用）');
-    const out = execFileSync('node', [TTS_SCRIPT, ...args.filter((a) => a !== '--timestamps')], {
+    const out = execFileSync('node', [ttsScript, ...args.filter((a) => a !== '--timestamps')], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'inherit'],
     });
@@ -166,19 +187,22 @@ function callTTS(text, outPath, opts) {
   }
 }
 
-function ffmpegConcat(inputs, output) {
+function ffmpegConcat(inputs, output, tmpDir) {
   // 用 concat demuxer 合并相同编码的 mp3
-  const listFile = output + '.list';
+  const listFile = path.join(tmpDir, `${path.basename(output)}.list`);
   fs.writeFileSync(
     listFile,
     inputs.map((p) => `file '${p.replace(/'/g, "'\\''")}'`).join('\n'),
   );
-  execFileSync(
-    'ffmpeg',
-    ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', output],
-    { stdio: ['ignore', 'pipe', 'pipe'] },
-  );
-  fs.unlinkSync(listFile);
+  try {
+    execFileSync(
+      'ffmpeg',
+      ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', output],
+      { stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+  } finally {
+    fs.rmSync(listFile, { force: true });
+  }
 }
 
 function makeSilence(duration, outPath) {
@@ -193,6 +217,7 @@ function makeSilence(duration, outPath) {
 async function main() {
   const args = parseArgs(process.argv);
   if (args.help || !args.script || !args.outDir) usage();
+  resolveTtsScript(TTS_PROVIDER, __dirname);
 
   if (!args.yes && process.env.YY_CLOUD_OK !== '1') {
     console.error(
@@ -205,9 +230,6 @@ async function main() {
   const scriptPath = path.resolve(args.script);
   const outDir = path.resolve(args.outDir);
   const audioDir = path.join(outDir, 'audio');
-  const tmpDir = path.join(outDir, '.tmp');
-  fs.mkdirSync(audioDir, { recursive: true });
-  fs.mkdirSync(tmpDir, { recursive: true });
 
   const md = fs.readFileSync(scriptPath, 'utf8');
   const { meta, scenes } = parseScript(md);
@@ -216,16 +238,14 @@ async function main() {
     process.exit(1);
   }
 
+  fs.mkdirSync(audioDir, { recursive: true });
+
   const voice = meta.voice || undefined;
   const speed = meta.speed ? parseFloat(meta.speed) : 1.0;
   const gap = meta.gap ? parseFloat(meta.gap) : 0.3;
   const timestamps = !args.noTimestamps && meta.timestamps !== 'false';
 
   console.error(`[narrate] script=${path.basename(scriptPath)} scenes=${scenes.length} provider=${TTS_PROVIDER} voice=${voice || '(env)'} speed=${speed} gap=${gap}s`);
-
-  // 段间静音文件（共用一个）
-  const gapFile = path.join(tmpDir, 'gap.mp3');
-  if (gap > 0) makeSilence(gap, gapFile);
 
   const timeline = {
     title: meta.title || path.basename(scriptPath, '.md'),
@@ -236,119 +256,123 @@ async function main() {
     scenes: [],
   };
 
-  let cursor = 0;
-  const sceneAudioFiles = [];
+  const voiceoverPath = path.join(outDir, 'voiceover.mp3');
 
-  for (let i = 0; i < scenes.length; i++) {
-    const scene = scenes[i];
-    console.error(`[narrate] (${i + 1}/${scenes.length}) scene="${scene.id}"`);
+  await withTempWorkspace(async (tmpDir) => {
+    // 段间静音文件（共用一个）
+    const gapFile = path.join(tmpDir, 'gap.mp3');
+    if (gap > 0) makeSilence(gap, gapFile);
 
-    const chunks = splitByCues(scene.raw);
-    const chunkFiles = [];
-    const cueRecords = [];
-    const chunkRecords = []; // 每个 chunk 的实测 start/end 段内时间，用于字幕显示
-    let sceneInternalCursor = 0;
+    let cursor = 0;
+    const sceneAudioFiles = [];
 
-    for (let j = 0; j < chunks.length; j++) {
-      const chunk = chunks[j];
-      if (!chunk.text) {
-        // 空文本块（cue 紧贴），跳过 TTS 但仍记录 cue 位置
+    for (let i = 0; i < scenes.length; i++) {
+      const scene = scenes[i];
+      console.error(`[narrate] (${i + 1}/${scenes.length}) scene="${scene.id}"`);
+
+      const chunks = splitByCues(scene.raw);
+      const chunkFiles = [];
+      const cueRecords = [];
+      const chunkRecords = []; // 每个 chunk 的实测 start/end 段内时间，用于字幕显示
+      let sceneInternalCursor = 0;
+
+      for (let j = 0; j < chunks.length; j++) {
+        const chunk = chunks[j];
+        if (!chunk.text) {
+          // 空文本块（cue 紧贴），跳过 TTS 但仍记录 cue 位置
+          if (chunk.cueAfter) {
+            cueRecords.push({
+              id: chunk.cueAfter,
+              offset: sceneInternalCursor,
+            });
+          }
+          continue;
+        }
+        const chunkPath = path.join(tmpDir, `${scene.id}-${j}.mp3`);
+        const result = callTTS(chunk.text, chunkPath, { voice, speed, timestamps });
+        const chunkStart = sceneInternalCursor;
+        chunkFiles.push(chunkPath);
+        sceneInternalCursor += result.duration;
+        chunkRecords.push({
+          text: chunk.text,
+          start: chunkStart,
+          end: sceneInternalCursor,
+          duration: result.duration,
+          // 字级时间戳（TTS 实测，TN 后文本）：换算成段内相对时间
+          words: (result.words || []).map((w) => ({
+            text: w.text,
+            start: chunkStart + w.start,
+            end: chunkStart + w.end,
+          })),
+        });
+        console.error(`  chunk ${j}: ${result.duration.toFixed(2)}s · ${chunk.text.length} 字 · ${chunk.text.slice(0, 30)}${chunk.text.length > 30 ? '…' : ''}`);
         if (chunk.cueAfter) {
           cueRecords.push({
             id: chunk.cueAfter,
             offset: sceneInternalCursor,
           });
         }
-        continue;
       }
-      const chunkPath = path.join(tmpDir, `${scene.id}-${j}.mp3`);
-      const result = callTTS(chunk.text, chunkPath, { voice, speed, timestamps });
-      const chunkStart = sceneInternalCursor;
-      chunkFiles.push(chunkPath);
-      sceneInternalCursor += result.duration;
-      chunkRecords.push({
-        text: chunk.text,
-        start: chunkStart,
-        end: sceneInternalCursor,
-        duration: result.duration,
-        // 字级时间戳（TTS 实测，TN 后文本）：换算成段内相对时间
-        words: (result.words || []).map((w) => ({
-          text: w.text,
-          start: chunkStart + w.start,
-          end: chunkStart + w.end,
+
+      // 合并段内子段
+      const sceneAudio = path.join(audioDir, `${scene.id}.mp3`);
+      if (chunkFiles.length === 1) {
+        fs.copyFileSync(chunkFiles[0], sceneAudio);
+      } else {
+        ffmpegConcat(chunkFiles, sceneAudio, tmpDir);
+      }
+      const sceneDuration = getDuration(sceneAudio);
+
+      // 拼接到总轨：先加 gap（除了第一段），再加 scene
+      if (i > 0 && gap > 0) {
+        sceneAudioFiles.push(gapFile);
+        cursor += gap;
+      }
+      sceneAudioFiles.push(sceneAudio);
+
+      timeline.scenes.push({
+        id: scene.id,
+        start: cursor,
+        end: cursor + sceneDuration,
+        duration: sceneDuration,
+        audio: path.relative(outDir, sceneAudio),
+        text: scene.raw.replace(/\[\[cue:[\w-]+\]\]/g, ''),
+        // chunks: 用于字幕逐句显示。start/end 是段内相对时间，absoluteStart/absoluteEnd 是整轨绝对时间
+        // words: 字级时间戳（卡拉OK字幕用；TN 后文本，可能与 chunk.text 不完全一致）。空数组=不可用
+        chunks: chunkRecords.map((c) => ({
+          text: c.text,
+          start: c.start,
+          end: c.end,
+          absoluteStart: cursor + c.start,
+          absoluteEnd: cursor + c.end,
+          words: (c.words || []).map((w) => ({
+            text: w.text,
+            start: w.start,
+            end: w.end,
+            absoluteStart: cursor + w.start,
+            absoluteEnd: cursor + w.end,
+          })),
+        })),
+        cues: cueRecords.map((c) => ({
+          id: c.id,
+          offset: c.offset,
+          absoluteTime: cursor + c.offset,
         })),
       });
-      console.error(`  chunk ${j}: ${result.duration.toFixed(2)}s · ${chunk.text.length} 字 · ${chunk.text.slice(0, 30)}${chunk.text.length > 30 ? '…' : ''}`);
-      if (chunk.cueAfter) {
-        cueRecords.push({
-          id: chunk.cueAfter,
-          offset: sceneInternalCursor,
-        });
-      }
+
+      cursor += sceneDuration;
     }
 
-    // 合并段内子段
-    const sceneAudio = path.join(audioDir, `${scene.id}.mp3`);
-    if (chunkFiles.length === 1) {
-      fs.copyFileSync(chunkFiles[0], sceneAudio);
-    } else {
-      ffmpegConcat(chunkFiles, sceneAudio);
-    }
-    const sceneDuration = getDuration(sceneAudio);
+    // 合并整轨
+    ffmpegConcat(sceneAudioFiles, voiceoverPath, tmpDir);
+    timeline.totalDuration = getDuration(voiceoverPath);
+    timeline.voiceover = 'voiceover.mp3';
 
-    // 拼接到总轨：先加 gap（除了第一段），再加 scene
-    if (i > 0 && gap > 0) {
-      sceneAudioFiles.push(gapFile);
-      cursor += gap;
-    }
-    sceneAudioFiles.push(sceneAudio);
-
-    timeline.scenes.push({
-      id: scene.id,
-      start: cursor,
-      end: cursor + sceneDuration,
-      duration: sceneDuration,
-      audio: path.relative(outDir, sceneAudio),
-      text: scene.raw.replace(/\[\[cue:[\w-]+\]\]/g, ''),
-      // chunks: 用于字幕逐句显示。start/end 是段内相对时间，absoluteStart/absoluteEnd 是整轨绝对时间
-      // words: 字级时间戳（卡拉OK字幕用；TN 后文本，可能与 chunk.text 不完全一致）。空数组=不可用
-      chunks: chunkRecords.map((c) => ({
-        text: c.text,
-        start: c.start,
-        end: c.end,
-        absoluteStart: cursor + c.start,
-        absoluteEnd: cursor + c.end,
-        words: (c.words || []).map((w) => ({
-          text: w.text,
-          start: w.start,
-          end: w.end,
-          absoluteStart: cursor + w.start,
-          absoluteEnd: cursor + w.end,
-        })),
-      })),
-      cues: cueRecords.map((c) => ({
-        id: c.id,
-        offset: c.offset,
-        absoluteTime: cursor + c.offset,
-      })),
-    });
-
-    cursor += sceneDuration;
-  }
-
-  // 合并整轨
-  const voiceoverPath = path.join(outDir, 'voiceover.mp3');
-  ffmpegConcat(sceneAudioFiles, voiceoverPath);
-  timeline.totalDuration = getDuration(voiceoverPath);
-  timeline.voiceover = 'voiceover.mp3';
-
-  fs.writeFileSync(
-    path.join(outDir, 'timeline.json'),
-    JSON.stringify(timeline, null, 2),
-  );
-
-  // 清理 tmp
-  fs.rmSync(tmpDir, { recursive: true, force: true });
+    fs.writeFileSync(
+      path.join(outDir, 'timeline.json'),
+      JSON.stringify(timeline, null, 2),
+    );
+  });
 
   console.error(`\n[narrate] 完成。`);
   console.error(`  voiceover: ${voiceoverPath}`);
@@ -362,8 +386,19 @@ async function main() {
   console.error(`  字级时间戳: ${totalWords > 0 ? `${totalWords} words（<Subtitles karaoke /> 可用）` : '无'}`);
 }
 
-main().catch((err) => {
-  console.error(`narrate-pipeline 失败：${err.message}`);
-  console.error(err.stack);
-  process.exit(1);
-});
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(__filename);
+  } catch {
+    return path.resolve(process.argv[1]) === __filename;
+  }
+}
+
+if (isMainModule()) {
+  main().catch((err) => {
+    console.error(`narrate-pipeline 失败：${err.message}`);
+    console.error(err.stack);
+    process.exit(1);
+  });
+}
