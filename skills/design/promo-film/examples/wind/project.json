@@ -1,0 +1,143 @@
+{
+  "title": "风里的编号",
+  "kind": "wind",
+  "label": "虚构案例  ·  场景演示",
+  "lead": 0.55,
+  "music": "audio/score.flac",
+  "musicDb": -7.5,
+  "lines": [
+    {
+      "scene": "ridge",
+      "role": "巡检助手",
+      "text": "我第一次巡风场，就认错了一台风机。",
+      "file": "audio/01.flac",
+      "pause": 0.26
+    },
+    {
+      "scene": "order",
+      "role": "巡检助手",
+      "text": "那天，师傅让我把照片放进七号风机的档案里。",
+      "file": "audio/02.flac",
+      "pause": 0.22
+    },
+    {
+      "scene": "snap",
+      "role": "巡检助手",
+      "text": "照片刚传回来，我就打了勾。",
+      "file": "audio/03.flac",
+      "pause": 0.25,
+      "fx": {
+        "file": "audio/shutter.flac",
+        "at": 0.11,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "doubt",
+      "role": "巡检助手",
+      "text": "他却问我，你看清上面的数字了吗？",
+      "file": "audio/04.flac",
+      "pause": 0.31,
+      "fx": {
+        "file": "audio/chime.flac",
+        "at": 0.16,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "zoom",
+      "role": "巡检助手",
+      "text": "放大一看，七的前面，还藏着一个一。",
+      "file": "audio/05.flac",
+      "pause": 0.23
+    },
+    {
+      "scene": "reject",
+      "role": "巡检助手",
+      "text": "那是十七号机。差一点，就归错了档。",
+      "file": "audio/06.flac",
+      "pause": 0.34,
+      "fx": {
+        "file": "audio/slide.flac",
+        "at": 0.23,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "learn",
+      "role": "巡检助手",
+      "text": "师傅教了我个办法，把两边的数字放在一起看。",
+      "file": "audio/07.flac",
+      "pause": 0.18
+    },
+    {
+      "scene": "rule",
+      "role": "巡检助手",
+      "text": "工单上一个，照片里一个。对得上，再归档。",
+      "file": "audio/08.flac",
+      "pause": 0.42
+    },
+    {
+      "scene": "fog",
+      "role": "巡检助手",
+      "text": "第二天，山里起了雾。照片上只看得见一个七。",
+      "file": "audio/09.flac",
+      "pause": 0.22
+    },
+    {
+      "scene": "hold",
+      "role": "巡检助手",
+      "text": "这回，我把工单留在了待核对，给师傅发了条消息。",
+      "file": "audio/10.flac",
+      "pause": 0.18,
+      "fx": {
+        "file": "audio/chime.flac",
+        "at": 0.54,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "message",
+      "role": "巡检助手",
+      "text": "能再拍一张吗？把左边也带上。",
+      "file": "audio/11.flac",
+      "pause": 0.31
+    },
+    {
+      "scene": "sun",
+      "role": "巡检助手",
+      "text": "风吹散了雾。新的照片里，零七。",
+      "file": "audio/12.flac",
+      "pause": 0.34,
+      "fx": {
+        "file": "audio/shutter.flac",
+        "at": 0.6,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "seal",
+      "role": "巡检助手",
+      "text": "这一次，我才打了勾。",
+      "file": "audio/13.flac",
+      "pause": 2.05,
+      "fx": {
+        "file": "audio/stamp.flac",
+        "at": 0.82,
+        "gain": -7
+      }
+    }
+  ],
+  "data": {
+    "target": "07",
+    "mismatch": "17",
+    "site": "栖岚风场",
+    "record": "F-007"
+  },
+  "chapters": {
+    "ridge": "认错的风机",
+    "zoom": "多出的一位数",
+    "fog": "等一张新照片",
+    "sun": "看清再归档"
+  }
+}

@@ -34,6 +34,7 @@ The default scope is the current project. Use `-a codex` to select an agent or `
 | Development | [prompt-engineering](skills/dev/prompt-engineering/SKILL.md) | Write and refine prompts, commands, and agent instructions |
 | Finance | [asymmetric-grid-strategy](skills/fin/asymmetric-grid-strategy/SKILL.md) | Calculate asymmetric grid signals from positions and prices |
 | Design | [ai-cockpit](skills/design/ai-cockpit/SKILL.md) | Build an offline AI capability cockpit for executive briefings from three visual tiers |
+| Design | [promo-film](skills/design/promo-film/SKILL.md) | Turn guides or data into 3D animated films with Mandarin narration or dialogue, music, subtitles, and editable projects |
 | Design | [yy-design](skills/design/yy-design/SKILL.md) | Create and review prototypes, slide decks, animations, and infographics |
 | Writing | [content-originality-check](skills/writing/content-originality-check/SKILL.md) | Review and revise drafts for originality before publication |
 | Writing | [notion-to-blog](skills/writing/notion-to-blog/SKILL.md) | Turn Notion pages into Jekyll posts with images |
@@ -42,6 +43,7 @@ The default scope is the current project. Use `-a codex` to select an agent or `
 ## Resources
 
 - [Standalone tool updater](skills/dev/dev-tools-update/references/standalone.md) · [YY Design examples](skills/design/yy-design/README.md)
+- [Produce a film or rebuild the demos](skills/design/promo-film/references/workflow.md) · [Requirements and optional plugins](skills/design/promo-film/references/components.md)
 - [Finance skill package](packages/asymmetric-grid-strategy.skill) · [Grid strategy backtests and evaluations](eval-workspaces/asymmetric-grid-strategy/) (research only)
 - [Writing evaluations](eval-workspaces/content-originality-check/) · [Maintenance and tests](AGENTS.md)
 

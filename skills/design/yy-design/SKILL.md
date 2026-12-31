@@ -15,6 +15,7 @@ description: Use when creating or reviewing high-fidelity HTML prototypes, inter
 
 - **适用**：交互原型、设计变体探索、HTML 幻灯片（1920×1080 deck）、动画 Demo、信息图/可视化、品牌资产、设计评审、公众号图文。
 - **不适用**：生产级 Web 应用、SEO 网站、需要后端的动态系统——这些走项目既有的前端开发流程，不走本 skill。给领导汇报用的 AI 能力驾驶舱，装了 `ai-cockpit` 时改用它。
+- **有声三维宣传片**。用户希望从材料直接制作中文旁白或双人问答动画并交付可编辑工程时，若已安装 `promo-film`，优先用它。
 - 用户要求「好看」但没有具体上下文时，不要直接产出通用界面；进入「设计方向顾问（Fallback 模式）」。
 
 ## 翊行代码品牌例外（最高优先级品牌约束）

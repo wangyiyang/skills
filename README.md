@@ -34,6 +34,7 @@ npx skills add wangyiyang/skills --skill yy-design
 | 开发 | [prompt-engineering](skills/dev/prompt-engineering/SKILL.md) | 编写和改进提示词、命令及 Agent 指令 |
 | 金融 | [asymmetric-grid-strategy](skills/fin/asymmetric-grid-strategy/SKILL.md) | 根据持仓和价格计算非对称网格策略信号 |
 | 设计 | [ai-cockpit](skills/design/ai-cockpit/SKILL.md) | 用三档模板制作给领导汇报的 AI 能力驾驶舱，离线可演示 |
+| 设计 | [promo-film](skills/design/promo-film/SKILL.md) | 把手册或业务数据做成中文三维动画宣传片，含旁白或双人问答、配乐、字幕和可编辑工程 |
 | 设计 | [yy-design](skills/design/yy-design/SKILL.md) | 制作和评审交互原型、幻灯片、动画与信息图 |
 | 写作 | [content-originality-check](skills/writing/content-originality-check/SKILL.md) | 在发布前检查稿件原创性并提出修改建议 |
 | 写作 | [notion-to-blog](skills/writing/notion-to-blog/SKILL.md) | 将 Notion 页面转换为带图片的 Jekyll 文章 |
@@ -42,6 +43,7 @@ npx skills add wangyiyang/skills --skill yy-design
 ## 配套资料
 
 - [开发工具独立脚本与配置](skills/dev/dev-tools-update/references/standalone.md) · [YY Design 示例](skills/design/yy-design/README.md)
+- [有声动画制作与样片重建](skills/design/promo-film/references/workflow.md) · [运行环境与可选插件](skills/design/promo-film/references/components.md)
 - [金融技能分发包](packages/asymmetric-grid-strategy.skill) · [网格策略回测与评测](eval-workspaces/asymmetric-grid-strategy/)（仅供研究参考）
 - [写作原创性评测](eval-workspaces/content-originality-check/) · [维护与测试](AGENTS.md)
 
