@@ -1,0 +1,144 @@
+{
+  "title": "第六箱在哪儿",
+  "kind": "stock",
+  "label": "虚构案例  ·  场景演示",
+  "lead": 0.55,
+  "music": "audio/score.flac",
+  "musicDb": -7.5,
+  "lines": [
+    {
+      "scene": "puzzle",
+      "role": "调度员",
+      "text": "库里明明有十二箱。客户只要六箱，怎么还差一箱？",
+      "file": "audio/01.flac",
+      "pause": 0.21
+    },
+    {
+      "scene": "reserved",
+      "role": "仓库助手",
+      "text": "你看，蓝色的这五箱，已经留给别的订单了。",
+      "file": "audio/02.flac",
+      "pause": 0.23,
+      "fx": {
+        "file": "audio/slide.flac",
+        "at": 0.29,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "enough",
+      "role": "调度员",
+      "text": "那就剩七箱了，够发货了吧？",
+      "file": "audio/03.flac",
+      "pause": 0.27
+    },
+    {
+      "scene": "inbound",
+      "role": "仓库助手",
+      "text": "再看门口这两箱，刚卸车，还在等验收。",
+      "file": "audio/04.flac",
+      "pause": 0.25,
+      "fx": {
+        "file": "audio/drop.flac",
+        "at": 0.33,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "count",
+      "role": "调度员",
+      "text": "也就是说，今天能发走的只有五箱？",
+      "file": "audio/05.flac",
+      "pause": 0.23,
+      "fx": {
+        "file": "audio/chime.flac",
+        "at": 0.48,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "short",
+      "role": "仓库助手",
+      "text": "对，算上这两箱，就多算了。",
+      "file": "audio/06.flac",
+      "pause": 0.31
+    },
+    {
+      "scene": "search",
+      "role": "调度员",
+      "text": "帮我看看，附近哪个仓还有货？",
+      "file": "audio/07.flac",
+      "pause": 0.22,
+      "fx": {
+        "file": "audio/slide.flac",
+        "at": 0.46,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "east",
+      "role": "仓库助手",
+      "text": "东仓有一箱。",
+      "file": "audio/08.flac",
+      "pause": 0.12
+    },
+    {
+      "scene": "route",
+      "role": "仓库助手",
+      "text": "现在调过来，还赶得上下午的车。",
+      "file": "audio/09.flac",
+      "pause": 0.25
+    },
+    {
+      "scene": "request",
+      "role": "调度员",
+      "text": "好，就从东仓调一箱。等他们点头，再开单。",
+      "file": "audio/10.flac",
+      "pause": 0.48,
+      "fx": {
+        "file": "audio/stamp.flac",
+        "at": 0.79,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "approved",
+      "role": "仓库助手",
+      "text": "东仓已经确认。看！",
+      "file": "audio/11.flac",
+      "pause": 1.65,
+      "fx": {
+        "file": "audio/drop.flac",
+        "at": 1.32,
+        "gain": -7
+      }
+    },
+    {
+      "scene": "depart",
+      "role": "调度员",
+      "text": "这下好了，一箱都不会少了。",
+      "file": "audio/12.flac",
+      "pause": 2.4,
+      "fx": {
+        "file": "audio/chime.flac",
+        "at": 0.23,
+        "gain": -7
+      }
+    }
+  ],
+  "data": {
+    "total": 12,
+    "reserved": 5,
+    "pending": 2,
+    "order": 6,
+    "source": "东仓",
+    "sku": "K-06",
+    "site": "青港仓"
+  },
+  "chapters": {
+    "puzzle": "一箱的缺口",
+    "inbound": "在库和可用",
+    "search": "寻找库存",
+    "approved": "一起发车"
+  }
+}

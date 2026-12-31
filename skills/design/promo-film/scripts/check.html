@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8">
+<canvas width="640" height="360"></canvas>
+<script>
+window.finalCanvas = document.querySelector('canvas')
+const c = window.finalCanvas.getContext('2d')
+const test = document.createElement('canvas')
+if(!test.getContext('webgl2')) throw Error('浏览器不支持 WebGL2')
+function glyph(s){
+  c.clearRect(0,0,640,360)
+  c.font = '54px "PingFang SC","Microsoft YaHei",sans-serif'
+  c.fillText(s,20,90)
+  return finalCanvas.toDataURL()
+}
+if(glyph('仓')===glyph('风')) throw Error('请先安装简体中文字体')
+window.drawFrame = t => {
+  c.fillStyle = '#173e59'
+  c.fillRect(0,0,640,360)
+  c.fillStyle = '#ffd385'
+  c.fillText('中文渲染测试',60+130*t,185)
+}
+window.filmReady=true
+</script>
